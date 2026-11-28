@@ -80,7 +80,8 @@ jobs:
         run: |
           gh release create "$TAG" zekayolu-ai.apk \
             --title "ZəkaYolu AI $TAG" \
-            --notes "$(git log -1 --pretty=%B)"
+            --notes "$(git log -1 --pretty=%B)" \
+            || gh release upload "$TAG" zekayolu-ai.apk --clobber
 
       - name: Test build (tag olmadıqda)
         if: github.ref_type != 'tag'
