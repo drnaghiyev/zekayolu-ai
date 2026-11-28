@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZəkaYolu AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ff;--card:#fff;--ink:#1b2040;--mut:#5a6188;--pri:#4756d6;--onpri:#fff;--sun:#ffc83d;--mint:#14a67f;--cor:#e5483b;--line:#dedcf4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1c1f3f;--ink:#eef0ff;--mut:#a5abd6;--pri:#8f9cff;--onpri:#12142a;--mint:#3ddcb0;--cor:#ff8a7d;--line:#2e3262}}
+:root[data-theme="dark"]{--bg:#12142a;--card:#1c1f3f;--ink:#eef0ff;--mut:#a5abd6;--pri:#8f9cff;--onpri:#12142a;--mint:#3ddcb0;--cor:#ff8a7d;--line:#2e3262}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Nunito,system-ui,sans-serif}
+.app{max-width:1100px;margin:auto}main{padding:16px 16px 96px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1 0 62px;border:0;background:none;color:var(--mut);font:800 12px Nunito,system-ui,sans-serif;padding:8px 2px;border-radius:12px;min-height:48px;cursor:pointer}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,transparent)}
+@media(min-width:900px){.app{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px}nav{position:sticky;top:24px;flex-direction:column;align-self:start;border:1px solid var(--line);border-radius:20px;padding:10px;bottom:auto}nav button{flex:none;text-align:left;font-size:15px;padding:12px 14px;display:flex;gap:10px;align-items:center}nav button b{font-size:18px}main{padding:0 0 40px}}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:20px;margin:14px 0 8px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.chip{display:inline-block;background:var(--line);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px}
+.btn,.opt{border:0;border-radius:14px;padding:12px 18px;min-height:46px;font:800 16px Nunito,system-ui,sans-serif;background:var(--pri);color:var(--onpri);cursor:pointer}
+.btn.g{background:transparent;color:var(--pri);border:2px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.in{width:100%;font:800 20px Nunito,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,.in:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--mint);transition:width .4s}
+.pl{list-style:none;padding:0;margin:0 0 14px}.pl li{padding:8px 0;border-bottom:1px solid var(--line)}.pl li.dn{color:var(--mut);text-decoration:line-through}.pl span{display:inline-block;width:26px;color:var(--mint);font-weight:800}
+.lad{display:flex;gap:6px;margin:12px 0}.lad span{flex:1;text-align:center;padding:6px 4px;border-radius:10px;background:var(--line);font-weight:800;font-size:13px;color:var(--mut)}.lad span.on{background:var(--sun);color:#1b2040}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0;border-left:6px solid var(--sun);background:color-mix(in srgb,var(--sun) 18%,var(--card))}.fb.ok{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 16%,var(--card))}
+select{font:700 16px Nunito,system-ui,sans-serif;padding:8px;border-radius:10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}nav{overflow-x:auto}canvas{width:100%;height:auto;touch-action:none;background:var(--bg);border:2px solid var(--line);border-radius:14px;display:block}.sm{width:84px;display:inline-block;padding:8px;font-size:18px}.dot{width:38px;height:38px;min-height:0;border-radius:50%;border:3px solid var(--line);padding:0;margin:0 6px 8px 0;cursor:pointer}.dot.on{border-color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mc{aspect-ratio:1;font-size:32px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.mc.up{background:var(--card)}
+body{background-image:linear-gradient(color-mix(in srgb,var(--pri) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pri) 7%,transparent) 1px,transparent 1px);background-size:28px 28px}
+.card{border-radius:22px;box-shadow:0 3px 0 var(--line)}
+.btn{border-radius:16px;box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 55%,#000)}.btn:active{transform:translateY(3px);box-shadow:none}.btn.g{box-shadow:none}
+h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.hero{position:relative;padding-left:60px;background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--pri) 12%,transparent) 31px 32px)}
+.hero::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:var(--cor);opacity:.6}
+.brand{display:none}
+@media(min-width:900px){.brand{display:block;font:800 24px Nunito,system-ui,sans-serif;padding:6px 14px 12px}.brand small{background:var(--sun);color:#1b2040;border-radius:8px;padding:0 6px;margin-left:6px;font-size:14px}}
+.pl li{padding-left:12px;border-left:6px solid var(--line)}.pl li[data-s=m]{border-left-color:var(--pri)}.pl li[data-s=a]{border-left-color:var(--mint)}.pl li[data-s=e]{border-left-color:var(--sun)}
+.sb-m{background:color-mix(in srgb,var(--pri) 22%,var(--card))}.sb-a{background:color-mix(in srgb,var(--mint) 25%,var(--card))}.sb-e{background:color-mix(in srgb,var(--sun) 35%,var(--card))}
+.rb{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.3)}.rb[hidden]{display:none}.rb span{display:block;margin:4px 0 10px}.rb .btn{background:var(--sun);color:#1b2040;box-shadow:none;margin:0 6px 6px 0}.rb .btn.g{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 40%,transparent)}
+.ub{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+</style>
+</head>
+<body>
+<div id="rb" class="rb" hidden></div>
+<div class="app">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const T={
+m1:{s:'Riyaziyyat',tp:'Tənliklər',q:'3x + 5 = 20 tənliyini həll et. x = ?',a:'5',h:'Əvvəlcə x-li hissəni tək qoy: hər iki tərəfdən 5 çıx, sonra nəticəni 3-ə böl.',r:'Tənlik tərəzi kimidir: bir tərəfə nə etsən, o biri tərəfə də eyni şeyi etməlisən. Məchulu tək qoymaq üçün əvvəl toplama və çıxmanı, sonra vurma və bölməni aradan qaldır.',ex:'2x + 1 = 9 → 2x = 9 − 1 = 8 → x = 8 : 2 = 4.',l:'Tərəzinin bir gözündə x qutusu və 5 alma var, digərində 20 alma. 5 almanı hər iki gözdən götürsən, tərəzi yenə bərabər qalır.',ez:['x + 4 = 10. x = ?','6'],v:['4x − 3 = 13. x = ?','4']},
+m2:{s:'Riyaziyyat',tp:'Mənfi ədədlər',q:'−7 + 12 = ?',a:'5',h:'Ədəd oxunda −7 nöqtəsindən 12 addım sağa get. Sıfırı keçəndən sonra neçə addım qalır?',r:'Mənfi və müsbət ədədi toplayanda modulların fərqini tapırsan, işarəni isə modulu böyük olan ədəd verir.',ex:'−3 + 8: 8 − 3 = 5, böyük modul 8 müsbətdir, cavab +5.',l:'7 manat borcun var, 12 manat qazandın. Borcu ödəyəndən sonra neçə manat qalır?',ez:['−2 + 5 = ?','3'],v:['−9 + 4 = ?','-5']},
+m3:{s:'Riyaziyyat',tp:'Kəsrlər',q:'1/2 + 1/3 = ? (cavabı a/b kimi yaz)',a:'5/6',h:'Məxrəclər fərqlidir. 2 və 3 üçün ortaq məxrəci tap.',r:'Fərqli məxrəcli kəsrləri əvvəl ortaq məxrəcə gətir, sonra surətləri topla. Məxrəc dəyişmir.',ex:'1/4 + 1/6 = 3/12 + 2/12 = 5/12.',l:'Pizzanı 6 bərabər dilimə böl: yarısı 3 dilim, üçdə biri 2 dilimdir. Cəmi 5 dilim, yəni 5/6.',ez:['1/5 + 2/5 = ?','3/5'],v:['1/4 + 1/2 = ?','3/4']},
+a1:{s:'Azərbaycan dili',tp:'Sifət',q:'Hansı söz sifətdir?',o:['kitab','gözəl','oxumaq'],a:'gözəl',h:'Sifət əşyanın əlamətini bildirir və necə? hansı? suallarına cavab verir.',r:'Sifət əşyanın rəngini, ölçüsünü, keyfiyyətini bildirir: qırmızı, böyük, şirin.',ex:'Yaşıl yarpaq: yarpaq (nə?) isimdir, yaşıl (necə?) sifətdir.',l:'Dostunu təsvir et: hündür, mehriban, çevik. Hamısı necə? sualına cavab verir.',ez:['Hansı sifətdir?','uca',['uca','dağ','getmək']],v:['Hansı söz sifətdir?','yaşıl',['qaçmaq','masa','yaşıl']]},
+a2:{s:'Azərbaycan dili',tp:'Cümlə üzvləri',q:'Uşaqlar bağda oynayırlar. Cümlədə xəbər hansıdır?',o:['uşaqlar','bağda','oynayırlar'],a:'oynayırlar',h:'Xəbər mübtədanın nə etdiyini bildirir. Uşaqlar nə edirlər?',r:'Xəbər mübtədanın hərəkətini və ya halını bildirir və nə edir? nədir? suallarına cavab verir.',ex:'Şagird dərs oxuyur. Şagird nə edir? Oxuyur, bu xəbərdir.',l:'Cümləni sorğula: kim? mübtədadır, nə edir? xəbərdir.',ez:['Qız yatır. Xəbər hansıdır?','yatır',['qız','yatır']],v:['Quşlar səmada uçurlar. Xəbər hansıdır?','uçurlar',['quşlar','səmada','uçurlar']]},
+a3:{s:'Azərbaycan dili',tp:'Cəm şəkilçisi',q:'kitab sözünün cəm formasını yaz.',a:'kitablar',h:'Cəm şəkilçisi -lar və ya -lərdir. Sözün son saiti qalındır, yoxsa incə?',r:'Cəm şəkilçisi saitlərin ahəngi qanununa uyğun seçilir: qalın saitdən sonra -lar, incə saitdən sonra -lər.',ex:'dəftər → dəftərlər (ə incədir), uşaq → uşaqlar (a qalındır).',l:'Sözü ucadan de: kitab. Son sait a qalındır, ona görə kitablar deyirik.',ez:['ev sözünün cəmi?','evlər'],v:['qələm sözünün cəmi?','qələmlər']},
+e1:{s:'İngilis dili',tp:'Present Simple',q:'She ___ (go) to school every day.',a:'goes',h:'Mübtəda she-dir (3-cü şəxs tək). Fel üçün xüsusi şəkilçi lazımdır.',r:'Present Simple-da he, she, it ilə felə -s və ya -es əlavə edilir. go, do, watch kimi fellərə -es artırılır.',ex:'He plays football. She watches TV. It goes fast.',l:'Hər gün təkrarlanan işlərdən danış: she goes, he plays, it works.',ez:['I ___ (go) to school.','go'],v:['He ___ (play) football on Sundays.','plays']},
+e2:{s:'İngilis dili',tp:'to be',q:'I ___ a student.',o:['am','is','are'],a:'am',h:'I ilə yalnız bir forma işlənir. Cümləni ucadan de: I ...',r:'to be feli: I am, he/she/it is, we/you/they are.',ex:'She is a doctor. They are friends. I am ready.',l:'Özünü təqdim et: I am Aysel. I am twelve.',ez:['He ___ a boy.','is',['am','is','are']],v:['They ___ friends.','are',['am','is','are']]},
+e3:{s:'İngilis dili',tp:'Söz bilgisi',q:'kitab sözünün ingiliscə qarşılığını yaz.',a:'book',h:'Məktəbdə oxuyub yazdığın şeydir. 4 hərfdir.',r:'Yeni sözü şəkil və cümlə ilə öyrən: a book on the desk.',ex:'book (kitab), pen (qələm), apple (alma).',l:'Çantandakı kitabı göstər və de: book.',ez:['alma sözünün ingiliscə qarşılığı?','apple'],v:['qələm sözünün ingiliscə qarşılığı?','pen']}
+};
+const IV=[1,3,7,14,30],K='zy1',PL=['m1','a1','e1','m2','a2','e2','m3','a3','e3'],ST={r:'Qayda',ex:'Addım-addım nümunə',l:'Gündəlik həyatdan'};
+let S,tab='home',rs=0;
+const $=i=>document.getElementById(i);
+const td=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Baku'});
+const ad=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).trim().toLowerCase().replace(/\u0307/g,'').replace(/\s+/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/^x=/,'');
+function ld(){let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}return s||{xp:0,min:30,theme:'',name:'',day:td(),done:{},skip:{},cur:null,nb:{},m:{}}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+S=ld();if(S.day!==td()){S.day=td();S.done={};S.skip={};S.cur=null}
+const plan=()=>PL.slice(0,{15:3,30:5,45:7,60:9}[S.min]||5);
+const next=()=>{const p=plan();return p.find(i=>!S.done[i]&&!S.skip[i])||p.find(i=>!S.done[i])};
+function q(){const c=S.cur,t=T[c.id];return c.mode==='easy'?{q:t.ez[0],a:t.ez[1],o:t.ez[2]}:c.mode==='variant'?{q:t.v[0],a:t.v[1],o:t.v[2]}:{q:t.q,a:t.a,o:t.o}}
+function up(c,h){const t=T[c.id];
+ if(c.w===1)c.fb={t:'',m:(h?'Problem deyil, birlikdə baxaq. ':'Hələ tam olmadı, səhv öyrənmənin bir hissəsidir. ')+'<b>İpucu.</b> '+t.h};
+ else if(c.w===2)c.fb={t:'',m:'Qaydaya baxaq.<br><b>Qayda.</b> '+t.r+'<br><b>Nümunə.</b> '+t.ex,easy:1};
+ else{c.mode='tutor';c.step=0;c.fb=null}}
+function wrong(v){const c=S.cur,e=S.nb[c.id]||(S.nb[c.id]={n:0,last:'',stage:0,due:''});e.n++;e.last=String(v).slice(0,60);e.stage=0;e.due=ad(td(),1);c.w++;up(c,false)}
+function fin(helped,bonus){const c=S.cur,t=T[c.id],m=S.m[t.tp]||(S.m[t.tp]={ok:0,tot:0});
+ m.tot++;m.ok+=helped?.5:1;if(bonus){m.tot++;m.ok++}
+ let xp=helped?8:12;if(!helped)S.ind=(S.ind||0)+1;const e=S.nb[c.id];
+ if(e){if(!helped){S.fx=(S.fx||0)+1;e.stage++;if(e.stage>=IV.length){delete S.nb[c.id];xp+=15}else e.due=ad(td(),IV[e.stage])}else e.due=ad(td(),1)}
+ if(!c.rev)S.done[c.id]=1;S.xp+=xp;c.mode='done';c.xp=xp;c.helped=helped;sv();render()}
+const A={
+tab(t){tab=t;render()},
+go(){const c=S.cur;if(c&&c.mode!=='done'){tab='lesson';return render()}S.cur=null;const n=next();n?A.start(n):(tab='home',sv(),render())},
+start(id,rev){S.cur={id,w:0,mode:'task',step:0,round:0,rev:!!rev,fb:null};tab='lesson';sv();render()},
+pick(i){A.check(q().o[i])},
+check(v){const c=S.cur;if(v===undefined)v=($('ans')||{}).value||'';if(!String(v).trim())return;const Q=q(),ok=norm(v)===norm(Q.a);
+ if(c.mode==='task'){if(ok)return fin(c.w>0);wrong(v)}
+ else if(c.mode==='easy'){c.fb={t:ok?'ok':'',m:ok?'Çox gözəl! İndi əsas tapşırığa qayıt.':'Düzgün cavab: '+Q.a+'. Sadə nümunə belə həll olunur. İndi əsas tapşırığı yenidən yoxla.'};c.mode='task'}
+ else if(c.mode==='variant'){if(ok)return fin(true,true);c.w++;c.round++;c.mode='tutor';c.step=0;c.fb={t:'',m:'Bu dəfə alınmadı, bu normaldır. Gəl başqa yolla izah edim.'}}
+ sv();render()},
+help(){const c=S.cur;if(c.mode==='task'){c.w++;up(c,true)}else{c.round++;c.mode='tutor';c.step=0;c.fb=null}sv();render()},
+easy(){S.cur.mode='easy';S.cur.fb=null;sv();render()},
+next(){const c=S.cur;c.step++;if(c.step>2){c.mode='variant';c.fb={t:'',m:'İndi eyni mövzuda yeni tapşırığı özün həll et.'}}sv();render()},
+other(){S.cur.round++;S.cur.step=0;sv();render()},
+skip(){S.skip[S.cur.id]=1;S.cur=null;sv();tab='home';render()},
+set(k,v){S[k]=k==='min'?+v:v;sv();render()},
+reset(){if(rs){try{localStorage.removeItem(K)}catch(e){}S=ld();rs=0;tab='home'}else rs=1;render()}
+};
+const fb=c=>c.fb?`<div class="fb ${c.fb.t}">${c.fb.m}${c.fb.easy?'<p><button class="btn g" onclick="A.easy()">Sadə tapşırıq ver</button></p>':''}</div>`:'';
+function home(){const p=plan(),d=p.filter(i=>S.done[i]).length,due=Object.keys(S.nb).filter(i=>S.nb[i].due<=td()),h=new Date().getHours(),g=h<12?'Sabahın xeyir':h<18?'Günün xeyir':'Axşamın xeyir',lv=Math.floor(S.xp/50)+1,live=S.cur&&S.cur.mode!=='done';
+ const tps=[...new Set(Object.values(T).map(t=>t.tp))];
+ return `<div class="card hero"><h1>${g}, ${esc(S.name||'dost')}!</h1><span class="chip">Səviyyə ${lv}</span> <span class="chip">${S.xp} XP</span>
+ <h2>Bugünkü plan: ${d} / ${p.length}</h2><div class="bar"><i style="width:${d/p.length*100}%"></i></div>
+ <ul class="pl">${p.map(i=>`<li data-s="${i[0]}" class="${S.done[i]?'dn':''}"><span>${S.done[i]?'✓':'○'}</span><b>${T[i].s}</b>: ${T[i].tp}</li>`).join('')}</ul>
+ ${d===p.length?'<p><b>Bugünkü plan tamamdır.</b> Fasilə vaxtıdır.</p>':`<button class="btn" onclick="A.go()">${live?'Qaldığın yerdən davam et':'Dərsə başla'}</button>`}</div>
+ ${due.length?`<div class="card"><h2>Təkrar vaxtı</h2><p>${due.length} tapşırığın təkrarı gəlib.</p><button class="btn g" onclick="A.tab('nb')">Səhvlər dəftərinə bax</button></div>`:''}
+ <div class="card"><h2>Bilik xəritəsi</h2>${tps.map(x=>{const m=S.m[x];if(!m||m.tot<2)return `<p>${x}: <span class="mut">Qiymətləndirmə davam edir</span></p>`;const pc=Math.round(m.ok/m.tot*100);return `<p>${x}: <b>${pc}%</b></p><div class="bar"><i style="width:${pc}%"></i></div>`}).join('')}</div>`}
+function lesson(){const c=S.cur;
+ if(!c){const n=next();return `<div class="card"><h1>Dərs</h1>${n?`<p>Növbəti: ${T[n].s}, ${T[n].tp}</p><button class="btn" onclick="A.go()">Başla</button>`:'<p>Bugünkü plan tamamdır. Fasilə vaxtıdır.</p>'}</div>`}
+ const t=T[c.id];
+ if(c.mode==='done')return `<div class="card"><h1>${c.helped?'Əla, tapşırığı tamamladın!':'Əla, müstəqil həll etdin!'}</h1><p>+${c.xp} XP</p>${c.helped?'<p class="mut">Tapşırıq səhvlər dəftərinə düşdü. Bir neçə gündən sonra yenidən yoxlayacağıq.</p>':''}<button class="btn" onclick="A.go()">Növbəti tapşırıq</button></div>`;
+ const lv=Math.min(c.w,3);let b;
+ if(c.mode==='tutor'){const ks=c.round%2?['l','ex','r']:['r','ex','l'],k=ks[c.step];
+  b=`<h2>Fərdi müəllim rejimi</h2><p class="mut">${c.round%2?'Bu dəfə başqa yolla: əvvəl real həyatdan.':'Gəl mövzunu əvvəldən birlikdə keçək.'} Addım ${c.step+1} / 3</p>${fb(c)}<div class="fb"><b>${ST[k]}</b><br>${t[k]}</div><button class="btn" onclick="A.next()">Aydındır, davam et</button> <button class="btn g" onclick="A.other()">Başqa cür izah et</button>`}
+ else{const Q=q(),lab={easy:'Sadə tapşırıq',variant:'Yeni tapşırıq: özün həll et'}[c.mode];
+  b=`${lab?`<span class="chip">${lab}</span>`:''}<h2>${Q.q}</h2>${fb(c)}${Q.o?Q.o.map((o,i)=>`<button class="opt" onclick="A.pick(${i})">${o}</button>`).join(''):`<input id="ans" class="in" autocomplete="off" placeholder="Cavabın" onkeydown="if(event.key==='Enter')A.check()"><p><button class="btn" onclick="A.check()">Yoxla</button></p>`}<p><button class="btn g" onclick="A.help()">Başa düşmədim</button> <button class="btn g" onclick="A.skip()">Sonra qayıdaram</button></p>${c.w>=4?'<p class="mut">Bir az yorulmusan? İstəsən 2 dəqiqə fasilə ver.</p>':''}`}
+ return `<div class="card"><span class="chip sb-${c.id[0]}">${t.s}</span> <span class="chip">${t.tp}</span><div class="lad">${['İpucu','Qayda','Fərdi müəllim'].map((x,i)=>`<span class="${i<lv?'on':''}">${x}</span>`).join('')}</div>${b}</div>`}
+function nbv(){const k=Object.keys(S.nb);
+ return `<div class="card"><h1>Səhvlər dəftəri</h1><p class="mut">Təkrar aralığı: 1, 3, 7, 14 və 30 gün. Müstəqil düzgün cavab növbəti aralığa keçirir.</p></div>`+(k.length?k.map(i=>{const e=S.nb[i],t=T[i],du=e.due<=td();return `<div class="card"><span class="chip">${t.tp}</span><p><b>${t.q}</b></p><p>Cavabın: ${esc(e.last)}<br>Düzgün cavab: ${t.a}<br>Səhv sayı: ${e.n}</p><p class="mut">${du?'Təkrar vaxtıdır':'Növbəti təkrar: '+e.due}</p>${du?`<button class="btn" onclick="A.start('${i}',1)">Təkrar et</button>`:''}</div>`}).join(''):'<div class="card">Hələ səhv yoxdur. Bir tapşırıqda səhv etsən, burada görünəcək.</div>')}
+function sett(){return `<div class="card"><h1>Ayarlar</h1><p><label>Adın<br><input class="in" value="${esc(S.name)}" onchange="A.set('name',this.value)"></label></p>
+ <p><label>Gündəlik vaxt<br><select onchange="A.set('min',this.value)">${[15,30,45,60].map(x=>`<option value="${x}" ${S.min===x?'selected':''}>${x} dəqiqə</option>`).join('')}</select></label></p>
+ <p><label>Görünüş<br><select onchange="A.set('theme',this.value)"><option value="">Avtomatik</option><option value="light" ${S.theme==='light'?'selected':''}>Açıq</option><option value="dark" ${S.theme==='dark'?'selected':''}>Tünd</option></select></label></p>
+ <button class="btn g" onclick="A.reset()">${rs?'Əminsən? Yenə bas':'Bütün irəliləyişi sıfırla'}</button></div>
+ ${remc()}<div class="card"><h2>Bu demo haqqında</h2><p class="mut">Bu versiyada real AI qoşulmayıb. İpucu və izahlar əvvəlcədən hazırlanmış orijinal məzmundur, məntiq isə qaydalarla işləyir. Məlumat yalnız bu brauzerdə saxlanır, serverə göndərilmir.</p></div>`}
+function render(){const r=document.documentElement;S.theme?r.setAttribute('data-theme',S.theme):r.removeAttribute('data-theme');
+ $('nav').innerHTML='<div class="brand">ZəkaYolu<small>AI</small></div>'+[['home','🏠','Ana'],['lesson','📚','Dərs'],['wb','🖍️','Lövhə'],['gm','🧩','Oyun'],['lg','🔤','Dillər'],['nb','📓','Səhvlər'],['pr','👪','Valideyn'],['set','⚙️','Ayarlar']].map(x=>`<button class="${tab===x[0]?'on':''}" onclick="A.tab('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
+ $('main').innerHTML={home:()=>home()+ach(),lesson,nb:nbv,set:sett,wb:wbv,gm:gmv,lg:lgv,pr:prv}[tab]();if(tab!==lt){window.scrollTo(0,0);lt=tab}if(tab==='wb')wbi()}
+let lt='';
+const TP=[...new Set(Object.values(T).map(t=>t.tp))];
+const WB={col:'#4756d6',a:2,b:3,r:11,n:0,s:0,dr:null},G={q:null,m:null,f:'',ok:0},L={i:-1,s:0};
+const W=[['book','kitab'],['pen','qələm'],['apple','alma'],['school','məktəb'],['friend','dost'],['water','su'],['house','ev'],['sun','günəş']];
+function wsteps(){const{a,b,r}=WB;if(!a)return['a sıfırdan fərqli olmalıdır'];const d=r-b,x=d/a,f=n=>String(+n.toFixed(4)).replace('-','−'),sg=b<0?'−':'+';return[`${a}x ${sg} ${Math.abs(b)} = ${r}`,`${a}x = ${r} ${b<0?'+':'−'} ${Math.abs(b)} = ${f(d)}`,`x = ${f(d)} : ${a} = ${f(x)}`,`Yoxlama: ${a} · ${f(x)} ${sg} ${Math.abs(b)} = ${f(a*x+b)}`]}
+function wbv(){const st=wsteps(),n=Math.min(WB.n,st.length-1),inp=k=>`<input class="in sm" type="number" value="${WB[k]}" onchange="WB.${k}=+this.value||0;WB.n=0">`;
+ return `<div class="card"><h1>Virtual lövhə</h1><p class="mut">Tənlik: ax + b = r. Müəllim addımları ardıcıl göstərir, hesablama qaydalarla aparılır.</p><p>${inp('a')} x + ${inp('b')} = ${inp('r')}</p><button class="btn" onclick="WB.n=0;WB.s=1;render()">Addımları göstər</button>${WB.s?st.slice(0,n+1).map(x=>`<div class="fb">${x}</div>`).join('')+(n<st.length-1?'<button class="btn g" onclick="WB.n++;render()">Növbəti addım</button>':''):''}</div>
+<div class="card"><h2>Çəkmə lövhəsi</h2><p>${['#4756d6','#e5483b','#14a67f','#ffc83d','#9aa0c8'].map(c=>`<button class="dot ${WB.col===c?'on':''}" style="background:${c}" aria-label="Rəng" onclick="WB.col='${c}';render()"></button>`).join('')}</p><canvas id="cv" width="700" height="400"></canvas><p><button class="btn g" onclick="wbu()">Geri qaytar</button> <button class="btn g" onclick="wbc()">Təmizlə</button></p><p class="mut">Çəkdiklərin bu cihazda saxlanılır.</p></div>`}
+function wbi(){const cv=$('cv');if(!cv)return;const x=cv.getContext('2d');x.lineWidth=4;x.lineCap=x.lineJoin='round';
+ const dr=()=>{x.clearRect(0,0,700,400);(S.wb||[]).forEach(s=>{x.strokeStyle=s.c;x.beginPath();s.p.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+.1,s.p[0][1]);x.stroke()})};
+ let cur=null;const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)*700/r.width),Math.round((e.clientY-r.top)*400/r.height)]};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={c:WB.col,p:[pt(e)]};(S.wb=S.wb||[]).push(cur);dr()};
+ cv.onpointermove=e=>{if(cur){cur.p.push(pt(e));dr()}};
+ cv.onpointerup=cv.onpointercancel=()=>{if(cur){cur=null;sv()}};WB.dr=dr;dr()}
+const wbu=()=>{(S.wb||[]).pop();sv();WB.dr&&WB.dr()},wbc=()=>{S.wb=[];sv();WB.dr&&WB.dr()};
+function gseq(){const l=S.gl||1,g=l>=3&&Math.random()<.5,s=1+Math.floor(Math.random()*5),d=g?2+Math.floor(Math.random()*2):1+Math.floor(Math.random()*(3+l)),t=[];let v=s;for(let i=0;i<6;i++){t.push(v);v=g?v*d:v+d}G.q={t:t.slice(0,5),a:t[5]};G.f=''}
+function gmem(){G.m={c:['🍎','🚀','🎈','🐱','🍎','🚀','🎈','🐱'].sort(()=>Math.random()-.5),o:[],f:[],mv:0}}
+A.gs=()=>{const v=$('gs').value;if(v==='')return;if(+v===G.q.a){S.gc=(S.gc||0)+1;S.xp+=3;if(S.gc%3===0)S.gl=Math.min((S.gl||1)+1,5);gseq();G.f='Düzgündür! +3 XP';G.ok=1}else{G.ok=0;G.f='Hələ olmadı. İpucu: qonşu ədədlər arasındakı fərqə (və ya neçə dəfə artdığına) bax.';if((S.gl||1)>1)S.gl--}sv();render()};
+A.flip=i=>{const m=G.m;if(m.o.length>=2||m.o.includes(i)||m.f.includes(i))return;m.o.push(i);if(m.o.length===2){m.mv++;const[a,b]=m.o;if(m.c[a]===m.c[b]){m.f.push(a,b);m.o=[];if(m.f.length===8){S.xp+=10;sv()}}else setTimeout(()=>{m.o=[];if(tab==='gm')render()},900)}render()};
+function gmv(){if(!G.q)gseq();if(!G.m)gmem();const m=G.m,up=i=>m.o.includes(i)||m.f.includes(i);
+ return `<div class="card"><h1>Məntiq oyunları</h1><p class="mut">Səviyyə ${S.gl||1}. Düzgün tapdıqca çətinlik artır.</p><h2>Ədədi ardıcıllıq</h2><p style="font-size:24px;font-weight:800">${G.q.t.join(', ')}, ?</p>${G.f?`<div class="fb ${G.ok?'ok':''}">${G.f}</div>`:''}<input id="gs" class="in sm" type="number" onkeydown="if(event.key==='Enter')A.gs()"> <button class="btn" onclick="A.gs()">Yoxla</button></div>
+<div class="card"><h2>Yaddaş kartları</h2><p class="mut">Gediş: ${m.mv}</p><div class="grid">${m.c.map((e,i)=>`<button class="mc ${up(i)?'up':''}" onclick="A.flip(${i})">${up(i)?e:'?'}</button>`).join('')}</div>${m.f.length===8?'<p><b>Əla! Hamısını tapdın.</b></p>':''}<p><button class="btn g" onclick="gmem();render()">Yenidən başla</button></p></div>`}
+function lpick(){const bx=S.lw||{};let min=9,c=[];W.forEach((w,i)=>{const b=bx[w[0]]||0;if(b<min){min=b;c=[i]}else if(b===min)c.push(i)});if(c.length>1)c=c.filter(i=>i!==L.i);L.i=c[Math.floor(Math.random()*c.length)];L.s=0}
+A.lk=k=>{const w=W[L.i][0],b=S.lw=S.lw||{};b[w]=k?Math.min((b[w]||0)+1,3):0;if(k)S.xp+=1;sv();lpick();render()};
+function lgv(){if(L.i<0)lpick();const w=W[L.i],bx=S.lw||{},n=W.filter(x=>(bx[x[0]]||0)>=3).length;
+ return `<div class="card"><h1>İngilis dili: sözlər</h1><p class="mut">Öyrənilib: ${n} / ${W.length}. Bilmədiyin sözlər daha tez-tez gəlir.</p><div class="fb"><div style="font-size:30px;font-weight:800">${w[0]}</div>${L.s?`<div style="font-size:22px">${w[1]}</div>`:''}</div>${L.s?'<button class="btn" onclick="A.lk(1)">Bilirdim</button> <button class="btn g" onclick="A.lk(0)">Bilmirdim</button>':'<button class="btn" onclick="L.s=1;render()">Tərcüməni göstər</button>'}</div>`}
+function prv(){const p=plan(),d=p.filter(i=>S.done[i]).length,k=Object.keys(S.nb),du=k.filter(i=>S.nb[i].due<=td()).length,rows=TP.map(x=>{const m=S.m[x];return[x,m&&m.tot>=2?Math.round(m.ok/m.tot*100):null]}),weak=rows.filter(r=>r[1]!==null&&r[1]<60).map(r=>r[0]);
+ return `<div class="card"><h1>Valideyn görünüşü</h1><p class="mut">Bu demoda yalnız bu cihazdakı məlumat göstərilir. Real valideyn hesabları üçün server lazımdır.</p><p>Bugün: ${d} / ${p.length} tapşırıq<br>Ümumi XP: ${S.xp}<br>Müstəqil həll: ${S.ind||0}<br>Səhvlər dəftərində: ${k.length} (təkrar vaxtı gələn: ${du})</p></div><div class="card"><h2>Mövzular</h2>${rows.map(r=>`<p>${r[0]}: ${r[1]===null?'<span class="mut">Qiymətləndirmə davam edir</span>':'<b>'+r[1]+'%</b>'}</p>`).join('')}<p>${weak.length?'Diqqət tələb edən mövzular: <b>'+weak.join(', ')+'</b>':'Hələ zəif mövzu aşkarlanmayıb.'}</p></div>`}
+function ach(){const wl=Object.values(S.lw||{}).filter(b=>b>=3).length,B=[['🌱','İlk addım',S.xp>0],['🔁','Səhvdən öyrənən',(S.fx||0)>0],['💡','Müstəqil həllçi',(S.ind||0)>=3],['🧩','Məntiq ustası',(S.gc||0)>=3],['🔤','Söz kolleksiyaçısı',wl>=3],['🖍️','Lövhə rəssamı',(S.wb||[]).length>0]];
+ return `<div class="card"><h2>Nailiyyətlərim</h2>${B.map(b=>`<span class="chip" style="margin:0 6px 6px 0;${b[2]?'':'opacity:.5'}">${b[2]?b[0]:'🔒'} ${b[1]}</span>`).join('')}</div>`}
+let AC=null;
+const R=()=>S.rm||(S.rm={on:0,t:'17:00',iv:10,max:3,qs:'21:00',qe:'07:00',snd:1,we:0});
+const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
+function beep(){ac();if(!AC)return;[660,880,1100].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.start(t);o.stop(t+.22)})}
+const nowT=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit',hour12:false}),tm=s=>{const a=String(s).split(':');return(+a[0]||0)*60+(+a[1]||0)},wd=()=>new Date().toLocaleDateString('en-US',{timeZone:'Asia/Baku',weekday:'short'});
+const quiet=n=>{const r=R(),a=tm(r.qs),b=tm(r.qe);return a>b?(n>=a||n<b):(n>=a&&n<b)};
+const pend=()=>plan().some(i=>!S.done[i])||Object.values(S.nb).some(e=>e.due<=td());
+function ring(test){const r=R(),left=plan().filter(i=>!S.done[i]).length,m=(test?'Sınaq. ':'')+(left?'Bugünkü dərs planın hazırdır. '+left+' tapşırıq səni gözləyir.':'Təkrar vaxtı gələn səhvlərin var.');
+ if(r.snd)beep();
+ $('rb').innerHTML=`<b>Dərs vaxtıdır!</b><span>${m}</span><button class="btn" onclick="A.rgo()">İndi başla</button><button class="btn g" onclick="A.snz(10)">10 dəq sonra</button><button class="btn g" onclick="A.snz(30)">30 dəq sonra</button>`;$('rb').hidden=false;
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('ZəkaYolu AI',{body:m,tag:'zy-daily'})}catch(e){}}
+function tick(){const r=R();if(!r.on)return;const n=S.rn&&S.rn.d===td()?S.rn:(S.rn={d:td(),n:0,l:0,z:0}),nm=tm(nowT()),now=Date.now();
+ if(!r.we&&(wd()==='Sat'||wd()==='Sun'))return;
+ if(quiet(nm)||nm<tm(r.t)||now<n.z||!pend()||n.n>=r.max)return;
+ if(n.n>0&&now-n.l<r.iv*60000)return;
+ n.n++;n.l=now;sv();ring()}
+A.snz=m=>{const n=S.rn||(S.rn={d:td(),n:0,l:0,z:0});n.z=Date.now()+m*60000;$('rb').hidden=true;sv()};
+A.rgo=()=>{$('rb').hidden=true;A.go()};
+A.rs=(k,v)=>{R()[k]=v;sv();render()};
+A.rt=()=>{try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}ring(1)};
+function remc(){const r=R(),o=(k,a)=>a.map(x=>`<option value="${x}" ${r[k]===x?'selected':''}>${x}</option>`).join(''),tin=k=>`<input class="in" style="width:140px" type="time" value="${r[k]}" onchange="A.rs('${k}',this.value)">`,cb=(k,l)=>`<p><label><input type="checkbox" ${r[k]?'checked':''} onchange="A.rs('${k}',this.checked?1:0)"> ${l}</label></p>`;
+ return `<div class="card"><h2>Dərs xatırlatması</h2>${cb('on','Xatırlatma aktivdir')}${cb('snd','Səsli bildiriş')}${cb('we','Həftə sonu da xatırlat')}<p><label>Dərs vaxtı<br>${tin('t')}</label></p><p><label>Təkrar intervalı (dəq)<br><select onchange="A.rs('iv',+this.value)">${o('iv',[10,30,60])}</select></label></p><p><label>Gündə maksimum xatırlatma<br><select onchange="A.rs('max',+this.value)">${o('max',[3,5,8])}</select></label></p><p><label>Sakit saatlar başlayır<br>${tin('qs')}</label></p><p><label>Sakit saatlar bitir<br>${tin('qe')}</label></p><button class="btn g" onclick="A.rt()">Səsi və bildirişi sına</button><p class="mut">Plan və təkrarlar tamamlanana qədər, seçdiyin limit daxilində xatırladılır. Səs və bildiriş yalnız səhifə açıq olanda işləyir. Telefon bağlı olanda dəqiq alarm üçün Android/iOS tətbiqi lazımdır.</p></div>`}
+document.addEventListener('pointerdown',ac,{once:true});setInterval(tick,20000);setTimeout(tick,1500);
+const APP_VERSION='__APP_VERSION__',REPO='__GITHUB_REPO__';let UPD=null,LC=0;
+const vnum=v=>String(v).replace(/^v/,'').split('.').map(x=>parseInt(x,10)||0);
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+function showUpd(){let b=$('ub');if(!b){b=document.createElement('div');b.id='ub';b.className='rb ub';document.body.appendChild(b)}
+ b.innerHTML=`<b>Yeni versiya var: ${esc(UPD.v)}</b><span>${esc(UPD.note||'Yenilikləri almaq üçün yenilə.')}</span><button class="btn" onclick="A.upd()">Yenilə</button><button class="btn g" onclick="$('ub').hidden=true">Sonra</button>`;b.hidden=false}
+A.upd=()=>{const B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;B?B.open({url:UPD.url}):window.open(UPD.url,'_blank')};
+async function chkUpd(){if(APP_VERSION.startsWith('__')||Date.now()-LC<18e5)return;LC=Date.now();
+ try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();if(!newer(j.tag_name,APP_VERSION))return;
+ const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));UPD={v:j.tag_name,url:a?a.browser_download_url:j.html_url,note:String(j.body||'').split('\n')[0].slice(0,140)};showUpd()}catch(e){}}
+setTimeout(chkUpd,3000);setInterval(chkUpd,6*36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
+render();
+</script>
+</body>
+</html>
