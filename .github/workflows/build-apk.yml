@@ -60,7 +60,10 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KS" | base64 -d > release.keystore
+          KS_PASS=$(printf %s "$KS_PASS" | tr -d '[:space:]')
+          KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]')
+          export KS_PASS KEY_PASS
+          echo "$KS" | tr -d '[:space:]' | base64 -d > release.keystore
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
           "$BT/zipalign" -p -f 4 "$IN" aligned.apk
