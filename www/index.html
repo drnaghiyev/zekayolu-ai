@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZəkaYolu AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f3ff;--card:#fff;--ink:#1b2040;--mut:#5a6188;--pri:#4756d6;--onpri:#fff;--sun:#ffc83d;--mint:#14a67f;--cor:#e5483b;--line:#dedcf4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1c1f3f;--ink:#eef0ff;--mut:#a5abd6;--pri:#8f9cff;--onpri:#12142a;--mint:#3ddcb0;--cor:#ff8a7d;--line:#2e3262}}
@@ -43,6 +43,45 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
 .sb-m{background:color-mix(in srgb,var(--pri) 22%,var(--card))}.sb-a{background:color-mix(in srgb,var(--mint) 25%,var(--card))}.sb-e{background:color-mix(in srgb,var(--sun) 35%,var(--card))}
 .rb{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.3)}.rb[hidden]{display:none}.rb span{display:block;margin:4px 0 10px}.rb .btn{background:var(--sun);color:#1b2040;box-shadow:none;margin:0 6px 6px 0}.rb .btn.g{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 40%,transparent)}
 .ub{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+/*DESIGN v2*/
+:root{--bg:#f2f4ff;--card:#ffffff;--ink:#141838;--mut:#5b6290;--pri:#5b5ce6;--pri2:#2f9bff;--onpri:#fff;--sun:#ffb84d;--mint:#0fb58d;--cor:#f0556a;--line:#e2e6fa}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1021;--card:#171b38;--ink:#eef0ff;--mut:#9fa6d6;--pri:#8f8cff;--pri2:#4db0ff;--onpri:#0d1021;--mint:#3ddcb0;--cor:#ff8296;--line:#272c58}}
+:root[data-theme="dark"]{--bg:#0d1021;--card:#171b38;--ink:#eef0ff;--mut:#9fa6d6;--pri:#8f8cff;--pri2:#4db0ff;--onpri:#0d1021;--mint:#3ddcb0;--cor:#ff8296;--line:#272c58}
+body,button,input,select{font-family:Manrope,Nunito,system-ui,sans-serif}
+body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 8% -8%,color-mix(in srgb,var(--pri) 20%,transparent),transparent 70%),radial-gradient(720px 420px at 100% 0,color-mix(in srgb,var(--pri2) 18%,transparent),transparent 70%);background-attachment:fixed;background-size:auto;font-weight:500}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em}h2{font-weight:800;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 14px 34px -18px rgba(40,50,150,.35)}
+.hero{position:relative;overflow:hidden;padding:24px;border:0;color:#fff;background-image:linear-gradient(135deg,var(--pri) 0%,var(--pri2) 100%);box-shadow:0 22px 40px -22px color-mix(in srgb,var(--pri) 80%,#000)}
+.hero::before{content:"";position:absolute;left:auto;right:-60px;top:-70px;bottom:auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14);opacity:1}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero>*{position:relative;z-index:1}.hero h1,.hero h2,.hero label{color:#fff}.hero .mut{color:rgba(255,255,255,.82)}
+.hero .chip{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
+.hero .bar{background:rgba(255,255,255,.28)}.hero .bar i{background:#fff}
+.hero .pl li{color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 0}.hero .pl li.dn{color:rgba(255,255,255,.72)}.hero .pl span{color:#fff}
+.hero .btn{background:#fff;color:var(--pri);box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.hero .btn.g{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
+.hero .in{background:rgba(255,255,255,.95);color:#141838;border-color:transparent}
+.chip{background:color-mix(in srgb,var(--pri) 12%,var(--card));color:var(--ink);font-weight:700}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:16px;font-weight:800;box-shadow:0 12px 22px -12px color-mix(in srgb,var(--pri) 90%,#000);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98);box-shadow:none}
+.btn.g{background:transparent;color:var(--pri);border:2px solid var(--line);box-shadow:none}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;transition:border-color .12s,transform .12s,background .12s}
+.opt:hover{border-color:var(--pri);transform:translateY(-1px);background:color-mix(in srgb,var(--pri) 6%,var(--card))}
+.in,select{border-radius:16px;border:2px solid var(--line);background:var(--card)}.in:focus{border-color:var(--pri);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 20%,transparent)}
+.bar{height:12px;border-radius:12px}.bar i{background:linear-gradient(90deg,var(--mint),#5eead4);border-radius:12px}
+.lad span{background:color-mix(in srgb,var(--pri) 10%,var(--card));border-radius:12px}.lad span.on{background:linear-gradient(135deg,var(--sun),#ffd98a);color:#3a2a00}
+.fb{border-radius:18px;border-left-width:0;border:1px solid color-mix(in srgb,var(--sun) 55%,var(--line));background:color-mix(in srgb,var(--sun) 16%,var(--card))}.fb.ok{border-color:color-mix(in srgb,var(--mint) 55%,var(--line));background:color-mix(in srgb,var(--mint) 14%,var(--card))}
+.sb-m{background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 24%,var(--card)),color-mix(in srgb,var(--pri2) 18%,var(--card)))}
+.sb-a{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 28%,var(--card)),color-mix(in srgb,var(--mint) 12%,var(--card)))}
+.sb-e{background:linear-gradient(135deg,color-mix(in srgb,var(--sun) 40%,var(--card)),color-mix(in srgb,var(--sun) 18%,var(--card)))}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);border:1px solid var(--line);border-radius:24px;padding:6px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 38px -14px rgba(30,40,130,.45)}
+nav button{border-radius:18px;font-weight:800;transition:background .15s,color .15s}
+nav button.on{color:var(--pri);background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 20%,transparent),color-mix(in srgb,var(--pri2) 16%,transparent))}
+main{padding-bottom:108px}
+.mc{border-radius:18px;background:var(--card)}.mc.up{background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.ob{max-width:520px;margin:6vh auto 0}.ob select.in{appearance:auto}
+@media(min-width:900px){nav{left:auto;right:auto;bottom:auto;border-radius:26px;padding:12px}.brand{background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}main{padding-bottom:40px}}
+.ub,.rb{border-radius:22px}
 </style>
 </head>
 <body>
@@ -63,17 +102,113 @@ e1:{s:'İngilis dili',tp:'Present Simple',q:'She ___ (go) to school every day.',
 e2:{s:'İngilis dili',tp:'to be',q:'I ___ a student.',o:['am','is','are'],a:'am',h:'I ilə yalnız bir forma işlənir. Cümləni ucadan de: I ...',r:'to be feli: I am, he/she/it is, we/you/they are.',ex:'She is a doctor. They are friends. I am ready.',l:'Özünü təqdim et: I am Aysel. I am twelve.',ez:['He ___ a boy.','is',['am','is','are']],v:['They ___ friends.','are',['am','is','are']]},
 e3:{s:'İngilis dili',tp:'Söz bilgisi',q:'kitab sözünün ingiliscə qarşılığını yaz.',a:'book',h:'Məktəbdə oxuyub yazdığın şeydir. 4 hərfdir.',r:'Yeni sözü şəkil və cümlə ilə öyrən: a book on the desk.',ex:'book (kitab), pen (qələm), apple (alma).',l:'Çantandakı kitabı göstər və de: book.',ez:['alma sözünün ingiliscə qarşılığı?','apple'],v:['qələm sözünün ingiliscə qarşılığı?','pen']}
 };
-const IV=[1,3,7,14,30],K='zy1',PL=['m1','a1','e1','m2','a2','e2','m3','a3','e3'],ST={r:'Qayda',ex:'Addım-addım nümunə',l:'Gündəlik həyatdan'};
+
+/*BANK*/
+const M="Riyaziyyat",AZ="Azərbaycan dili",EN="İngilis dili";
+const mk=(s,tp,q,a,h,r,ex,l,ez,v,o)=>{const t={s,tp,q,a,h,r,ex,l,ez,v};if(o)t.o=o;return t};
+const O3=["sadə cümlə","tabesiz mürəkkəb cümlə","tabeli mürəkkəb cümlə"],TF=["düz","məcazi","terminoloji"],IAE=["is","are","am"],WWI=["was","were","is"],WWL=["will","would","did"];
+const GBD={
+1:[
+mk(M,"Toplama","5 + 3 = ?","8","5-dən başla və 3 addım irəli say: 6, 7, 8.","Toplama iki qrupu birləşdirir. Nəticə hər iki qrupdan böyükdür.","2 + 4: 2-dən sonra 4 addım say: 3, 4, 5, 6. Cavab 6.","Çantada 5 qələm var idi, 3 qələm də qoydun. Cəmi neçə qələm oldu?",["2 + 2 = ?","4"],["4 + 3 = ?","7"]),
+mk(AZ,"Saitlər","Hansı söz saitlə başlayır?","ana","Saitlər: a, ı, o, u, e, ə, i, ö, ü. Hər sözün ilk hərfinə bax.","Azərbaycan dilində 9 sait var: a, ı, o, u, e, ə, i, ö, ü. Qalan hərflər samitdir.","ev sözü e saiti ilə başlayır, tül sözü isə t samiti ilə.","Öz adının ilk hərfinə bax: sait, yoxsa samitdir?",["Hansı söz saitlə başlayır?","ev",["ev","tül","qar"]],["Hansı söz saitlə başlayır?","at",["bal","at","gül"]],["kitab","ana","dəftər"]),
+mk(EN,"Heyvanlar","cat sözünün Azərbaycan dilində mənası nədir?","pişik","Bu heyvan miyoldayır.","Yeni sözü şəkil və səslə birlikdə öyrən: cat, dog, bird.","dog (it), bird (quş), cat (pişik).","Evdə hansı heyvanın var? De: I have a cat.",["dog sözünün mənası?","it"],["bird sözünün mənası?","quş"]),
+mk(M,"Çıxma","9 − 4 = ?","5","9-dan başlayıb 4 addım geri say.","Çıxma bir qrupdan hissəni götürür. Nəticə ilkin ədəddən kiçikdir.","7 − 2: 7-dən 2 addım geri: 6, 5. Cavab 5.","9 almadan 4-ünü yedin. Neçə alma qaldı?",["6 − 1 = ?","5"],["8 − 3 = ?","5"]),
+mk(AZ,"Hecalar","məktəb sözündə neçə heca var?","2","Sözü ucadan de və hər dəfə ağzının açılmasını say: mək-təb.","Heca bir səslə deyilən söz hissəsidir. Hər hecada bir sait olur.","ana: a-na (2 heca), kitab: ki-tab (2 heca), ev: ev (1 heca).","Öz adını hecalara böl və say.",["ana sözündə neçə heca var?","2"],["ev sözündə neçə heca var?","1"]),
+mk(EN,"Rənglər","red hansı rəngdir?","qırmızı","Almanın bir növü və svetoforun dayan işarəsi bu rəngdədir.","Rənglər: red, blue, green, yellow.","blue (mavi), green (yaşıl), yellow (sarı).","Ətrafına bax və bir şeyin rəngini ingiliscə de.",["blue hansı rəngdir?","mavi",["mavi","sarı","qara"]],["green hansı rəngdir?","yaşıl",["yaşıl","ağ","qırmızı"]],["qırmızı","yaşıl","mavi"])
+],
+2:[
+mk(M,"Onluğu tamamlama","14 + 8 = ?","22","14-ə 6 əlavə et ki, 20 olsun, qalan 2-ni sonra əlavə et.","Toplananı elə böl ki, onluğa çatasan: əvvəl onluğu tamamla, sonra qalanı əlavə et.","27 + 5: 27 + 3 = 30, 30 + 2 = 32.","14 şar var idi, 8 şar daha aldın. Cəmi neçə şar oldu?",["15 + 5 = ?","20"],["26 + 7 = ?","33"]),
+mk(AZ,"İsim","Hansı söz isimdir?","stol","İsim kim? nə? suallarına cavab verir.","İsim əşyanın, canlının və ya anlayışın adıdır: qız (kim?), qələm (nə?).","Quş (nə?), məktəb (nə?), Aysel (kim?) isimdir.","Sinifdə gördüyün əşyaların adlarını say: hamısı isimdir.",["Hansı isimdir?","masa",["masa","yaşıl","yazmaq"]],["Hansı isimdir?","quş",["uçmaq","quş","sarı"]],["qaçmaq","stol","böyük"]),
+"e3",
+mk(M,"Vurma","6 · 4 = ?","24","6-nı 4 dəfə topla: 6 + 6 + 6 + 6.","Vurma eyni ədədin təkrar toplanmasıdır.","3 · 5 = 3 + 3 + 3 + 3 + 3 = 15.","4 qutunun hər birində 6 alma var. Cəmi neçə alma var?",["2 · 5 = ?","10"],["7 · 3 = ?","21"]),
+mk(AZ,"Durğu işarələri","«Mən məktəbə gedirəm_» cümləsinin sonunda hansı işarə qoyulur?",".","Bu cümlə xəbər verir, nə sual verir, nə də hiss bildirir.","Xəbər cümləsinin sonunda nöqtə, sual cümləsinin sonunda sual işarəsi, hiss bildirən cümlənin sonunda nida işarəsi qoyulur.","Hava gözəldir. Sən hara gedirsən? Nə gözəl gündür!","Dostundan nəsə soruşanda sonda hansı işarəni qoyursan?",["«Sən hara gedirsən_»","?",[".","?","!"]],["«Afərin_» (sevinc)","!",[".","?","!"]],[".","?","!"]),
+mk(EN,"Rəqəmlər","3 rəqəminin ingiliscə yazılışı nədir?","three","one, two, ... davam et.","Rəqəmlər: one, two, three, four, five, six, seven, eight, nine, ten.","4 = four, 5 = five.","Barmaqlarını ingiliscə say: one, two, three...",["2 rəqəminin ingiliscə yazılışı?","two"],["5 rəqəminin ingiliscə yazılışı?","five"])
+],
+3:[
+mk(M,"Bölmə","48 : 6 = ?","8","Hansı ədədi 6-ya vursan 48 alınır?","Bölmə vurmanın əksidir. 6 · 8 = 48 olduğu üçün 48 : 6 = 8.","35 : 5: 5 · 7 = 35, deməli cavab 7.","48 konfeti 6 uşağa bərabər payla. Hər birinə neçə konfet düşər?",["20 : 4 = ?","5"],["36 : 9 = ?","4"]),
+"a3","e2",
+mk(M,"Perimetr","Düzbucaqlının uzunluğu 7 sm, eni 4 sm-dir. Perimetri neçə sm-dir?","22","Perimetr bütün tərəflərin cəmidir: 7 + 4 + 7 + 4.","Düzbucaqlının perimetri: P = 2 · (a + b).","a = 5, b = 3: P = 2 · (5 + 3) = 16.","Şəkil çərçivəsinin ətrafına lent yapışdırırsan. Lentin uzunluğu perimetrdir.",["Kvadratın tərəfi 3 sm. Perimetri neçə sm-dir?","12"],["Düzbucaqlının tərəfləri 6 sm və 2 sm. Perimetri?","16"]),
+mk(AZ,"Əks mənalı sözlər","«böyük» sözünün əks mənalısı hansıdır?","balaca","Əks mənalı söz tam tərsini bildirir.","Əks mənalı sözlər (antonimlər) bir-birinin əksini bildirir: gün – gecə, isti – soyuq.","ağ – qara, uzun – qısa, tez – yavaş.","Bir sözü de, dostun əksini desin.",["«gün» sözünün əksi?","gecə",["səhər","gecə","axşam"]],["«isti» sözünün əksi?","soyuq",["soyuq","qaynar","ilıq"]],["iri","balaca","hündür"]),
+mk(EN,"have / has","«I have a pen.» cümləsinin mənası nədir?","Mənim qələmim var","have sözü «malik olmaq» deməkdir.","I have – mənim var. She has – onun var (he, she, it ilə has işlənir).","I have a book. She has a cat.","Çantanda nə var? I have a book.",["«I have a book.» mənası?","Mənim kitabım var",["Mənim kitabım var","Mən kitab oxuyuram","Kitab yoxdur"]],["«She has a cat.» mənası?","Onun pişiyi var",["Onun pişiyi var","O pişikdir","Pişik qaçır"]],["Mənim qələmim var","Mən qələm istəyirəm","Qələm masadadır"])
+],
+4:[
+mk(M,"Çoxrəqəmli ədədlər","3456 + 2789 = ?","6245","Sütun şəklində yaz və təkliklərdən başlayıb topla, onluğa keçəndə 1 yadda saxla.","Çoxrəqəmli ədədləri sütunla toplayanda təklik, onluq, yüzlük ardıcıllığı ilə get.","128 + 195: 8 + 5 = 13 (3 yaz, 1 yadda), 2 + 9 + 1 = 12 (2 yaz, 1 yadda), 1 + 1 + 1 = 3. Cavab 323.","Mağazada 3456 manatlıq və 2789 manatlıq mal satıldı. Cəmi nə qədər?",["120 + 45 = ?","165"],["2300 + 1700 = ?","4000"]),
+"a1",
+mk(EN,"There is / There are","There ___ a book on the table.","is","book tək sayda olduğu üçün tək formanı seç.","There is tək, there are cəm üçün işlənir: There is a cat. There are two cats.","There is a pen. There are three pens.","Otağına bax: There is a bed. There are books.",["There ___ two cats.","are",IAE],["There ___ a pencil.","is",IAE],IAE),
+mk(M,"Eyni məxrəcli kəsrlər","3/8 + 2/8 = ?","5/8","Məxrəclər eynidir, yalnız surətləri topla.","Məxrəcləri eyni olan kəsrləri toplayanda surətlər toplanır, məxrəc dəyişmir.","1/7 + 4/7 = 5/7.","Şokoladın 8 dilimindən 3-ünü, sonra 2-sini yedin. Cəmi 5 dilim, yəni 5/8.",["1/5 + 3/5 = ?","4/5"],["2/7 + 3/7 = ?","5/7"]),
+"a2",
+mk(EN,"Cəm forması","child sözünün cəm forması nədir?","children","Bu söz qayda ilə -s qəbul etmir.","İngilis dilində bəzi sözlərin cəmi qaydasızdır: child – children, man – men, foot – feet.","woman – women, tooth – teeth.","Sinifdəki uşaqlar: many children.",["man sözünün cəmi?","men"],["foot sözünün cəmi?","feet"])
+],
+5:[
+"m3",
+mk(AZ,"Söz kökü","«şagirdlər» sözünün kökü hansıdır?","şagird","Şəkilçini at, qalan hissə köküdür.","Kök sözün şəkilçisiz, mənalı əsas hissəsidir. Şəkilçilər kökə əlavə olunur.","kitablar = kitab + lar, evlər = ev + lər.","Uzun bir sözdən şəkilçini ayır, qalan hissə kökdür.",["«evlər» sözünün kökü?","ev",["ev","lər","evlər"]],["«kitablar» sözünün kökü?","kitab",["kitab","lar","kitablar"]],["şagird","şagirdlər","lər"]),
+"e1",
+mk(M,"Sahə","Düzbucaqlının uzunluğu 9 sm, eni 6 sm-dir. Sahəsi neçə kvadrat sm-dir?","54","Sahə üçün uzunluğu enə vur.","Düzbucaqlının sahəsi: S = a · b.","7 sm və 3 sm: S = 7 · 3 = 21 kv.sm.","Otağın döşəməsinə neçə kvadrat plitə lazım olduğunu sahə göstərir.",["Kvadratın tərəfi 4 sm. Sahəsi?","16"],["Tərəfləri 8 sm və 5 sm. Sahəsi?","40"]),
+mk(AZ,"Fel","Hansı söz feldir?","yazmaq","Fel nə etmək? sualına cavab verir.","Fel hərəkəti bildirir və nə edir? nə etdi? suallarına cavab verir.","oxumaq, qaçmaq, gülmək feldir.","Bu gün nə etdin? Dediyin hərəkət sözləri feldir.",["Hansı feldir?","oxumaq",["oxumaq","kitab","uca"]],["Hansı feldir?","gülmək",["gülmək","qırmızı","masa"]],["yazmaq","yaşıl","stol"]),
+mk(EN,"Present Simple inkar","She ___ like tea.","doesn't","She üçün üçüncü şəxs tək formasını seç.","he, she, it ilə inkarda doesn't, qalanlarla don't işlənir. Fel ilkin formada qalır.","He doesn't play. I don't play.","Sevmədiyin bir şeyi ingiliscə de: I don't like fish.",["I ___ like milk.","don't",["don't","doesn't","isn't"]],["He ___ play chess.","doesn't",["don't","doesn't","isn't"]],["don't","doesn't","isn't"])
+],
+6:[
+"m2",
+mk(AZ,"Zərf","«O sürətlə qaçdı.» cümləsində zərf hansıdır?","sürətlə","Zərf hərəkətin necə icra olunduğunu bildirir.","Zərf hərəkətin tərzini, zamanını və ya yerini bildirir: tez, sabah, uzaqda.","Sabah gələcək: sabah zərfdir. Tez getdi: tez zərfdir.","Necə getdin? Tez. Nə vaxt? Sabah. Bunlar zərfdir.",["«Sabah gələcək.» Zərf hansıdır?","sabah",["sabah","gələcək"]],["«Tez gəldi.» Zərf hansıdır?","tez",["tez","gəldi"]],["sürətlə","qaçdı","O"]),
+mk(EN,"Past Simple","go felinin Past Simple forması nədir?","went","go düzgün olmayan feldir. -ed qəbul etmir.","Düzgün fellər -ed alır: play – played. Düzgün olmayan fellərin xüsusi formaları var: go – went, see – saw.","I played football. I went to school. I saw a bird.","Dünən nə etdin? I went to the park.",["play felinin Past Simple forması?","played"],["see felinin Past Simple forması?","saw"]),
+mk(M,"Faiz","150-nin 20 faizi neçədir?","30","20% = 1/5. 150-ni 5-ə böl.","Ədədin p faizi: ədəd · p : 100.","80-in 10%-i: 80 · 10 : 100 = 8.","150 manatlıq geyimə 20% endirim var. Endirim 30 manatdır.",["50-nin 10 faizi?","5"],["200-ün 25 faizi?","50"]),
+mk(AZ,"Əvəzlik","Hansı söz əvəzlikdir?","mən","Əvəzlik ismin əvəzinə işlənir: mən, sən, o.","Əvəzlik isim, sifət və ya say əvəzinə işlənir: mən, sən, o, biz, siz, onlar.","Aysel gəldi. O gəldi. (o = Aysel)","Adı təkrar etmək əvəzinə «o» de.",["Hansı əvəzlikdir?","sən",["sən","masa","qaçmaq"]],["Hansı əvəzlikdir?","biz",["gül","biz","oxumaq"]],["mən","kitab","yazmaq"]),
+mk(EN,"was / were","I ___ at school yesterday.","was","Cümlə keçmiş zamandadır (yesterday). I ilə hansı forma işlənir?","to be felinin keçmişi: I/he/she/it was, we/you/they were.","She was happy. They were at home.","Dünən harada idin? I was at home.",["They ___ at home yesterday.","were",["was","were","is"]],["He ___ tired yesterday.","was",["was","were","are"]],["was","were","am"])
+],
+7:[
+"m1",
+mk(AZ,"Təyin","«Qırmızı alma» söz birləşməsində təyin hansıdır?","qırmızı","Təyin əşyanın əlamətini bildirir: hansı alma?","Təyin əşyanın əlamətini bildirən üzvdür və hansı? necə? neçə? suallarına cavab verir.","Yaşıl yarpaq: hansı yarpaq? yaşıl. Təyin yaşıldır.","Təsvir et: hansı ev? Hündür ev. Hündür təyindir.",["«Yaşıl yarpaq». Təyin hansıdır?","yaşıl",["yaşıl","yarpaq"]],["«Gözəl bağ». Təyin hansıdır?","gözəl",["gözəl","bağ"]],["qırmızı","alma"]),
+mk(EN,"Present Continuous","She ___ TV now.","is watching","now sözü hərəkətin indi baş verdiyini göstərir.","Present Continuous: am/is/are + fel-ing. İndi baş verən işi bildirir.","I am reading. He is playing. They are running.","İndi nə edirsən? I am studying.",["He ___ football now.","is playing",["plays","is playing","played"]],["They ___ now.","are running",["run","are running","ran"]],["watches","is watching","watched"]),
+mk(M,"Üçbucağın bucaqları","Üçbucağın iki bucağı 50° və 60°-dir. Üçüncü bucaq neçə dərəcədir?","70","Üç bucağın cəmi 180°-dir.","Üçbucağın daxili bucaqlarının cəmi həmişə 180°-dir.","90° və 30° olarsa, üçüncü 180 − 120 = 60°.","Üçbucaq formalı parçanı kəssən, bucaqları birləşdirib düz xətt (180°) alarsan.",["Bucaqlar 90° və 30°. Üçüncü?","60"],["Bucaqlar 40° və 80°. Üçüncü?","60"]),
+mk(AZ,"Yönlük hal","«məktəb» sözünün yönlük halı nədir?","məktəbə","Kimə? nəyə? hara? sualına cavab verən şəkilçini əlavə et.","Yönlük hal -a, -ə şəkilçisi ilə düzəlir və kimə? nəyə? hara? suallarına cavab verir.","bağ → bağa, göl → gölə.","Hara gedirsən? Məktəbə.",["«ev» sözünün yönlük halı?","evə"],["«bağ» sözünün yönlük halı?","bağa"]),
+mk(EN,"Müqayisə dərəcəsi","big sifətinin müqayisə dərəcəsi nədir?","bigger","Qısa sifətlərə -er artırılır, big sözündə son samit ikiləşir.","Qısa sifətlərdə -er, uzun sifətlərdə more işlənir: tall – taller, beautiful – more beautiful.","small – smaller, fast – faster.","Mən dostumdan hündürəm: I am taller than my friend.",["tall sifətinin müqayisə dərəcəsi?","taller"],["small sifətinin müqayisə dərəcəsi?","smaller"])
+],
+8:[
+mk(M,"Pifaqor teoremi","Düzbucaqlı üçbucağın katetləri 3 və 4-dür. Hipotenuz neçədir?","5","c² = a² + b² = 9 + 16 = 25.","Pifaqor teoremi: hipotenuzun kvadratı katetlərin kvadratları cəminə bərabərdir.","Katetlər 5 və 12: c² = 25 + 144 = 169, c = 13.","Nərdivanın divara dayanması düzbucaqlı üçbucaq yaradır.",["Katetlər 6 və 8. Hipotenuz?","10"],["Katetlər 5 və 12. Hipotenuz?","13"]),
+mk(AZ,"Şəkilçi","«gözlük» sözündə şəkilçi hansıdır?","lük","Sözün kökü göz-dür, qalan hissəyə bax.","Düzəltmə sözlərdə kökdən sonra gələn hissə şəkilçidir: göz + lük, iş + çi.","işçi = iş + çi, bağban = bağ + ban.","Uzun sözləri kök və şəkilçiyə ayır.",["«işçi» sözündə şəkilçi?","çi"],["«dəftərlik» sözündə şəkilçi?","lik"]),
+mk(EN,"Present Perfect","I have ___ this film. (see)","seen","see felinin üçüncü forması lazımdır.","Present Perfect: have/has + felin 3-cü forması. Nəticəsi indiyə təsir edən işi bildirir.","She has eaten. We have gone. I have seen it.","Bu filmi görmüsən? Yes, I have seen it.",["She has ___ . (eat)","eaten"],["We have ___ . (go)","gone"]),
+mk(M,"Kvadrat kök","x² = 49 və x > 0 olarsa, x neçədir?","7","Hansı müsbət ədədin kvadratı 49-dur?","Kvadrat kök: kvadratı verilmiş ədədə bərabər olan ədəddir. √49 = 7.","√25 = 5, √81 = 9.","Kvadratın sahəsi 49 kv.sm olarsa, tərəfi 7 sm-dir.",["x² = 25, x > 0. x = ?","5"],["x² = 81, x > 0. x = ?","9"]),
+mk(AZ,"Sinonimlər","«gözəl» sözünün sinonimi hansıdır?","qəşəng","Sinonim eyni və ya yaxın mənalı sözdür.","Sinonimlər yaxın mənalı sözlərdir: gözəl – qəşəng, cəsur – igid.","tez – sürətli, böyük – iri.","Eyni fikri başqa sözlə de: gözəl qız, qəşəng qız.",["«böyük» sözünün sinonimi?","iri",["iri","balaca","uzun"]],["«cəsur» sözünün sinonimi?","igid",["igid","qorxaq","zəif"]],["qəşəng","çirkin","böyük"]),
+mk(EN,"First conditional","If it rains, we ___ stay at home.","will","If + indiki zaman, nəticədə will işlənir.","First conditional: If + Present Simple, will + fel. Real gələcək şərti bildirir.","If you study, you will pass. If it snows, we will play.","Sabah yağış yağsa nə edəcəksən? I will stay at home.",["If I am free, I ___ call you.","will",WWL],["If he runs, he ___ win.","will",WWL],["will","would","are"])
+],
+9:[
+mk(M,"Viyet teoremi","x² − 5x + 6 = 0 tənliyinin köklərindən biri 2-dir. Digəri neçədir?","3","Köklərin cəmi 5, hasili 6-dır.","Viyet teoremi: x² + px + q = 0 tənliyində x₁ + x₂ = −p, x₁ · x₂ = q.","x² − 7x + 12 = 0: köklər 3 və 4 (3 + 4 = 7, 3 · 4 = 12).","Tənliyi həll etməmişdən əvvəl köklərə Viyet ilə təxmin et.",["x² − 3x + 2 = 0, köklərdən biri 1. Digəri?","2"],["x² − 7x + 12 = 0, köklərdən biri 3. Digəri?","4"]),
+mk(AZ,"Cümlə növləri","«Sən gəldin, mən sevindim.» cümləsi hansı növdür?","tabesiz mürəkkəb cümlə","Cümlədə iki müstəqil xəbər var və biri digərindən asılı deyil.","Sadə cümlədə bir xəbər olur. Mürəkkəb cümlədə iki və ya daha çox sadə cümlə birləşir; tabesiz cümlələr bir-birindən asılı olmur.","Quş uçdu – sadə. Yağış yağdı, hava soyudu – tabesiz mürəkkəb.","Bir cümlədə neçə xəbər var? Say və növünü müəyyən et.",["«Quş uçdu.» hansı növdür?","sadə cümlə",O3],["«Yağış yağdı, hava soyudu.» növü?","tabesiz mürəkkəb cümlə",O3],O3),
+mk(EN,"Reported speech","He said: «I am tired.» → He said that he ___ tired.","was","Dolayı nitqdə zaman bir pillə keçmişə sürüşür.","Dolayı nitqdə Present keçmişə dəyişir: am/is → was, are → were. Əvəzlik də uyğunlaşır.","She said: «I like it.» → She said that she liked it.","Dostunun sözünü başqasına çatdır: He said that he was tired.",["She said: «I am happy.» → She said that she ___ happy.","was",["was","is","am"]],["They said: «We are late.» → They said that they ___ late.","were",["was","were","are"]],["was","is","am"]),
+mk(M,"Triqonometriya","sin 30° neçədir? (ondalıq kəsr kimi yaz)","0.5","Cədvəl qiymətini xatırla: sin 30° = 1/2.","Cədvəl qiymətləri: sin 30° = 0,5; cos 60° = 0,5; sin 90° = 1.","cos 60° = 0.5, sin 90° = 1.","Dik üçbucaqda 30° bucağın qarşısındakı katet hipotenuzun yarısıdır.",["cos 60° = ? (ondalıq)","0.5"],["sin 90° = ?","1"]),
+mk(AZ,"Feli bağlama","Hansı söz feli bağlamadır?","oxuyaraq","Feli bağlama hərəkətin necə icra olunduğunu göstərir və -ıb, -araq kimi şəkilçilər alır.","Feli bağlama -ıb, -ib, -araq, -ərək kimi şəkilçilərlə düzəlir və hərəkətin tərzini bildirir.","gülərək dedi, oxuyub getdi.","Necə dedi? Gülərək. Gülərək feli bağlamadır.",["Hansı feli bağlamadır?","gələrək",["gələrək","gələn","gəl"]],["Hansı feli bağlamadır?","yazıb",["yazan","yazıb","yaz"]],["oxuyaraq","oxuyan","oxu"]),
+mk(EN,"Modal fellər","You ___ wear a seat belt in the car. (məcburiyyət)","must","Məcburiyyət üçün hansı modal fel işlənir?","must – məcburiyyət, can – bacarıq, may – icazə/ehtimal.","You must study. I can swim. May I come in?","Yolda təhlükəsizlik: You must stop at red light.",["I ___ swim. (bacarıq)","can",["must","can","may"]],["___ I come in? (icazə)","May",["Must","Can","May"]],["must","can","may"])
+],
+10:[
+mk(M,"Loqarifm","log₂ 8 neçədir?","3","2 neçənci qüvvətdə 8 verir?","log_a b = c deməkdir ki, a^c = b.","log₂ 4 = 2, çünki 2² = 4.","Bakteriya hər saat iki dəfə artırsa, 8 qat artım üçün 3 saat lazımdır.",["log₂ 4 = ?","2"],["log₃ 9 = ?","2"]),
+mk(AZ,"Məcazi mənalar","«Qızıl əl» ifadəsi hansı mənada işlənib?","məcazi","Burada əl həqiqətən qızıldan deyil, ustalıq bildirir.","Sözün əsas mənasından köçürülmüş mənası məcazi mənadır: qızıl əl (usta), daş ürək (rəhmsiz).","Daş ürək – məcazi. Daş divar – düz məna.","Əlində qələm var – düz məna. Əlin yüngüldür – məcazi.",["«Daş ürək» ifadəsi?","məcazi",TF],["«Qələm» (yazı aləti) hansı mənadadır?","düz",TF],TF),
+mk(EN,"Third conditional","If I had studied, I ___ passed the exam.","would have","Keçmişdə baş verməyən şərt: If + had + 3-cü forma, would have + 3-cü forma.","Third conditional keçmişdəki gerçək olmayan şərti və onun nəticəsini bildirir.","If she had run, she would have won.","Keçmişdə fərqli edə bilərdim: If I had slept, I would have felt better.",["If he had called, I ___ answered.","would have",["would have","will have","had"]],["If we had left earlier, we ___ arrived on time.","would have",["would have","will have","had"]],["would have","will have","had"]),
+mk(M,"Arifmetik silsilə","Arifmetik silsilədə a₁ = 2, d = 3. a₅ neçədir?","14","a₅ = a₁ + 4 · d.","Arifmetik silsilənin n-ci həddi: aₙ = a₁ + (n − 1) · d.","a₁ = 1, d = 2: a₄ = 1 + 3 · 2 = 7.","Hər gün 3 səhifə artırıb oxusan, 5-ci gün neçə səhifə olar?",["a₁ = 5, d = 2. a₃ = ?","9"],["a₁ = 3, d = 4. a₄ = ?","15"]),
+mk(AZ,"Frazeologizmlər","«Dil tapmaq» ifadəsi nə deməkdir?","anlaşmaq","Bu ifadə sözlərin ayrı-ayrı mənası ilə deyil, bütövlükdə başa düşülür.","Frazeoloji birləşmələr bütövlükdə başqa məna ifadə edir: dil tapmaq – anlaşmaq, əl çəkmək – imtina etmək.","Baş sındırmaq – çox düşünmək.","Dostunla razılaşdınız: dil tapdınız.",["«Əl çəkmək» nə deməkdir?","imtina etmək",["imtina etmək","əl yumaq","tutmaq"]],["«Baş sındırmaq» nə deməkdir?","çox düşünmək",["çox düşünmək","yıxılmaq","yatmaq"]],["anlaşmaq","danışmaq","tapmaq"]),
+mk(EN,"Passive voice","They built the house in 1990. → The house ___ built in 1990.","was","Keçmiş zaman və house tək sayda olduğu üçün hansı to be formasıdır?","Passive: to be + felin 3-cü forması. Past Simple Passive: was/were + V3.","The book was written. The books were written.","İşi kimin gördüyü deyil, nəticəsi vacib olanda Passive işlədilir.",["The letters ___ written yesterday.","were",WWI],["The cake ___ eaten.","was",WWI],["was","is","were"])
+],
+11:[
+mk(M,"Törəmə","f(x) = x³ olarsa, f′(2) neçədir?","12","f′(x) = 3x². x = 2 qoy.","Qüvvət funksiyasının törəməsi: (xⁿ)′ = n · xⁿ⁻¹.","(x⁴)′ = 4x³, (x²)′ = 2x.","Yolun zamana görə törəməsi sürətdir.",["(x²)′ x = 3-də neçədir?","6"],["(x³)′ x = 1-də neçədir?","3"]),
+mk(AZ,"Ədəbiyyat","«Xəmsə» əsərinin müəllifi kimdir?","Nizami Gəncəvi","Beş poemadan ibarət bu məşhur əsəri XII əsrdə Gəncədə yazılıb.","«Xəmsə» (Beşlik) Nizami Gəncəvinin beş poemasının məcmusudur.","Xəmsəyə «Sirlər xəzinəsi», «Xosrov və Şirin», «Leyli və Məcnun», «Yeddi gözəl», «İskəndərnamə» daxildir.","Gəncədə Nizami məqbərəsi bu şairin xatirəsinə ucaldılıb.",["«Xəmsə» neçə poemadan ibarətdir?","5",["3","5","7"]],["Nizami hansı şəhərdə yaşayıb?","Gəncə",["Bakı","Gəncə","Şəki"]],["Nizami Gəncəvi","Nəsimi","Vaqif"]),
+mk(EN,"Relative clauses","The man ___ lives next door is a doctor.","who","Söhbət adamdan gedir və o, cümlədə mübtədadır.","Who adamlar, which əşyalar üçün istifadə olunur: the man who lives, the book which I read.","The girl who sings is my sister. The car which is red is mine.","Qonşunu təsvir et: The man who lives next door is kind.",["The book ___ is on the table is mine.","which",["who","which","whom"]],["The woman ___ teaches us is kind.","who",["who","which","whom"]],["who","which","whom"]),
+mk(M,"İnteqral","∫₀² 2x dx neçədir?","4","2x funksiyasının ilkin funksiyası x²-dir. 2-dəki və 0-dakı qiymətin fərqini tap.","Müəyyən inteqral: ∫ₐᵇ f(x)dx = F(b) − F(a), F ilkin funksiyadır.","∫₀¹ 2x dx = 1² − 0² = 1.","Əyri altındakı sahəni inteqral hesablayır.",["∫₀¹ 2x dx = ?","1"],["∫₀³ 2x dx = ?","9"]),
+mk(AZ,"Dastan","«Kitabi-Dədə Qorqud» hansı janrdadır?","dastan","Bu əsər oğuz türklərinin qəhrəmanlıq boylarından ibarətdir.","«Kitabi-Dədə Qorqud» oğuz türklərinin qəhrəmanlıq eposudur və boylardan ibarətdir.","Bamsı Beyrək boyu və Basatın Təpəgözü öldürməsi bu dastandandır.","Dastanlar xalqın tarixi yaddaşını qoruyur.",["«Kitabi-Dədə Qorqud» neçə boydan ibarətdir?","12",["10","12","14"]],["«Kitabi-Dədə Qorqud» hansı xalqın eposudur?","oğuz",["ərəb","oğuz","fars"]],["dastan","roman","pyes"]),
+mk(EN,"Wish","I wish I ___ more time.","had","Arzu bildirən wish-dən sonra indiki gerçək olmayan hal üçün keçmiş forma işlənir.","I wish + Past Simple indiki zamandakı gerçək olmayan arzunu bildirir.","I wish I were taller. I wish she knew.","İmtahandan əvvəl: I wish I had more time.",["I wish I ___ a car.","had",["had","have","has"]],["I wish he ___ here.","were",["were","is","be"]],["had","have","has"])
+]};
+const GB={};
+Object.keys(GBD).forEach(g=>{GB[g]=GBD[g].map((e,i)=>{if(typeof e==="string")return e;const id=(e.s===M?"m":e.s===AZ?"a":"e")+"-g"+g+"-"+i;T[id]=e;return id})});
+
+const IV=[1,3,7,14,30],K='zy1',ST={r:'Qayda',ex:'Addım-addım nümunə',l:'Gündəlik həyatdan'};
 let S,tab='home',rs=0;
 const $=i=>document.getElementById(i);
 const td=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Baku'});
 const ad=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s).trim().toLowerCase().replace(/\u0307/g,'').replace(/\s+/g,'').replace(/[−–]/g,'-').replace(',','.').replace(/^x=/,'');
-function ld(){let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}return s||{xp:0,min:30,theme:'',name:'',day:td(),done:{},skip:{},cur:null,nb:{},m:{}}}
+function ld(){let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}return s||{xp:0,min:30,theme:'',lang:'az',name:'',day:td(),done:{},skip:{},cur:null,nb:{},m:{}}}
 function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 S=ld();if(S.day!==td()){S.day=td();S.done={};S.skip={};S.cur=null}
-const plan=()=>PL.slice(0,{15:3,30:5,45:7,60:9}[S.min]||5);
+const plan=()=>(GB[S.gr]||GB[6]).slice(0,{15:2,30:4,45:5,60:6}[S.min]||4);
 const next=()=>{const p=plan();return p.find(i=>!S.done[i]&&!S.skip[i])||p.find(i=>!S.done[i])};
 function q(){const c=S.cur,t=T[c.id];return c.mode==='easy'?{q:t.ez[0],a:t.ez[1],o:t.ez[2]}:c.mode==='variant'?{q:t.v[0],a:t.v[1],o:t.v[2]}:{q:t.q,a:t.a,o:t.o}}
 function up(c,h){const t=T[c.id];
@@ -104,10 +239,84 @@ skip(){S.skip[S.cur.id]=1;S.cur=null;sv();tab='home';render()},
 set(k,v){S[k]=k==='min'?+v:v;sv();render()},
 reset(){if(rs){try{localStorage.removeItem(K)}catch(e){}S=ld();rs=0;tab='home'}else rs=1;render()}
 };
+/*LOGIC*/
+let UNL=false,ER='',DG=0,PE=0,PM='',SM='';
+const gs=n=>S.lang==='ru'?n+' класс':n+'-'+({1:'ci',2:'ci',3:'cü',4:'cü',5:'ci',6:'cı',7:'ci',8:'ci',9:'cu',10:'cu',11:'ci'}[n])+' sinif';
+const gopt=sel=>[1,2,3,4,5,6,7,8,9,10,11].map(n=>`<option value="${n}" ${sel===n?'selected':''}>${gs(n)}</option>`).join('');
+const hp=p=>{let h=5381;for(const c of 'zy'+p)h=(h*33)^c.charCodeAt(0);return String(h>>>0)};
+const glv=g=>g<=4?1:g<=8?2:3;
+const RU=[
+['Bugünkü plan tamamdır.','План на сегодня выполнен.'],['Bugünkü plan:','План на сегодня:'],['Fasilə vaxtıdır.','Время перерыва.'],
+['Qaldığın yerdən davam et','Продолжить с того места'],['Dərsə başla','Начать урок'],['Təkrar vaxtıdır','Пора повторить'],['Təkrar vaxtı gələn səhvlərin var.','Пора повторить ошибки.'],['Təkrar vaxtı','Время повторения'],
+['tapşırığın təkrarı gəlib.','заданий пора повторить.'],['Səhvlər dəftərinə bax','Открыть тетрадь ошибок'],['Bilik xəritəsi','Карта знаний'],['Qiymətləndirmə davam edir','Идёт оценка'],
+['Nailiyyətlərim','Мои достижения'],['İlk addım','Первый шаг'],['Səhvdən öyrənən','Учусь на ошибках'],['Müstəqil həllçi','Решаю сам'],['Məntiq ustası','Мастер логики'],['Söz kolleksiyaçısı','Коллекционер слов'],['Lövhə rəssamı','Художник доски'],
+['Sabahın xeyir','Доброе утро'],['Günün xeyir','Добрый день'],['Axşamın xeyir','Добрый вечер'],['Səviyyə ','Уровень '],
+['Riyaziyyat','Математика'],['Azərbaycan dili','Азербайджанский язык'],['İngilis dili: sözlər','Английский: слова'],['İngilis dili','Английский язык'],
+['Növbəti:','Следующее:'],['Əla, tapşırığı tamamladın!','Отлично, ты выполнил задание!'],['Əla, müstəqil həll etdin!','Отлично, ты решил сам!'],
+['Tapşırıq səhvlər dəftərinə düşdü. Bir neçə gündən sonra yenidən yoxlayacağıq.','Задание попало в тетрадь ошибок. Через несколько дней проверим ещё раз.'],
+['Növbəti tapşırıq','Следующее задание'],['Fərdi müəllim rejimi','Режим личного учителя'],['Fərdi müəllim','Личный учитель'],
+['Bu dəfə başqa yolla: əvvəl real həyatdan.','В этот раз иначе: сначала пример из жизни.'],['Gəl mövzunu əvvəldən birlikdə keçək.','Давай пройдём тему с начала вместе.'],
+['Addım-addım nümunə','Пошаговый пример'],['Addım ','Шаг '],['<b>Qayda.</b>','<b>Правило.</b>'],['<b>İpucu.</b>','<b>Подсказка.</b>'],['<b>Nümunə.</b>','<b>Пример.</b>'],['Qayda','Правило'],['İpucu','Подсказка'],
+['Gündəlik həyatdan','Из повседневной жизни'],['Aydındır, davam et','Понятно, продолжаем'],['Başqa cür izah et','Объясни по-другому'],['Sadə tapşırıq ver','Дай простое задание'],['Sadə tapşırıq','Простое задание'],
+['Yeni tapşırıq: özün həll et','Новое задание: реши сам'],['placeholder="Cavabın"','placeholder="Твой ответ"'],['Cavabın:','Твой ответ:'],['Yoxlama:','Проверка:'],['Yoxla','Проверить'],
+['Başa düşmədim','Не понял(а)'],['Sonra qayıdaram','Вернусь позже'],['Bir az yorulmusan? İstəsən 2 dəqiqə fasilə ver.','Немного устал(а)? Можешь сделать перерыв на 2 минуты.'],
+['Problem deyil, birlikdə baxaq. ','Не проблема, разберём вместе. '],['Hələ tam olmadı, səhv öyrənmənin bir hissəsidir. ','Пока не совсем, ошибка — часть обучения. '],['Qaydaya baxaq.','Посмотрим на правило.'],
+['Çox gözəl! İndi əsas tapşırığa qayıt.','Отлично! Теперь вернись к основному заданию.'],['Düzgün cavab: ','Правильный ответ: '],['Düzgün cavab:','Правильный ответ:'],
+['. Sadə nümunə belə həll olunur. İndi əsas tapşırığı yenidən yoxla.','. Простой пример решается так. Теперь попробуй основное задание ещё раз.'],
+['Bu dəfə alınmadı, bu normaldır. Gəl başqa yolla izah edim.','В этот раз не вышло, это нормально. Объясню по-другому.'],['İndi eyni mövzuda yeni tapşırığı özün həll et.','Теперь реши новое задание по этой теме сам.'],
+['Səhvlər dəftəri','Тетрадь ошибок'],['Təkrar aralığı: 1, 3, 7, 14 və 30 gün. Müstəqil düzgün cavab növbəti aralığa keçirir.','Интервалы повторения: 1, 3, 7, 14 и 30 дней. Верный самостоятельный ответ переводит на следующий интервал.'],
+['Səhv sayı:','Число ошибок:'],['Növbəti təkrar:','Следующее повторение:'],['Təkrar et','Повторить'],['Hələ səhv yoxdur. Bir tapşırıqda səhv etsən, burada görünəcək.','Ошибок пока нет. Если ошибёшься в задании, оно появится здесь.'],
+['Gündəlik vaxt','Время занятий в день'],[' dəqiqə',' мин'],['Avtomatik','Авто'],['Əminsən? Yenə bas','Уверен(а)? Нажми ещё раз'],['Bütün irəliləyişi sıfırla','Сбросить весь прогресс'],
+['Bu demo haqqında','Об этой версии'],['Bu versiyada real AI qoşulmayıb. İpucu və izahlar əvvəlcədən hazırlanmış orijinal məzmundur, məntiq isə qaydalarla işləyir. Məlumat yalnız bu brauzerdə saxlanır, serverə göndərilmir.','В этой версии настоящий ИИ не подключён. Подсказки и объяснения — заранее подготовленный оригинальный материал, логика работает по правилам. Данные хранятся только на этом устройстве и не отправляются на сервер.'],
+['Dərs xatırlatması','Напоминание об уроке'],['Xatırlatma aktivdir','Напоминание включено'],['Səsli bildiriş','Звуковое уведомление'],['Həftə sonu da xatırlat','Напоминать и в выходные'],['Dərs vaxtı','Время урока'],
+['Təkrar intervalı (dəq)','Интервал повтора (мин)'],['Gündə maksimum xatırlatma','Максимум напоминаний в день'],['Sakit saatlar başlayır','Тихие часы начинаются'],['Sakit saatlar bitir','Тихие часы заканчиваются'],['Səsi və bildirişi sına','Проверить звук и уведомление'],
+['Plan və təkrarlar tamamlanana qədər, seçdiyin limit daxilində xatırladılır. Səs və bildiriş yalnız səhifə açıq olanda işləyir. Telefon bağlı olanda dəqiq alarm üçün Android/iOS tətbiqi lazımdır.','Напоминания идут, пока план и повторения не выполнены, в пределах выбранного лимита. Звук и уведомление работают только при открытом приложении. Для точного будильника при выключенном экране нужна нативная функция Android/iOS.'],
+['Dərs vaxtıdır!','Пора учиться!'],['Sınaq. ','Проверка. '],['Bugünkü dərs planın hazırdır. ','План на сегодня готов. '],[' tapşırıq səni gözləyir.',' заданий ждут тебя.'],['İndi başla','Начать сейчас'],['10 dəq sonra','Через 10 мин'],['30 dəq sonra','Через 30 мин'],
+['Virtual lövhə','Виртуальная доска'],['Tənlik: ax + b = r. Müəllim addımları ardıcıl göstərir, hesablama qaydalarla aparılır.','Уравнение: ax + b = r. Учитель показывает шаги по порядку, вычисления идут по правилам.'],
+['Addımları göstər','Показать шаги'],['Növbəti addım','Следующий шаг'],['Çəkmə lövhəsi','Доска для рисования'],['Geri qaytar','Отменить'],['Təmizlə','Очистить'],['Çəkdiklərin bu cihazda saxlanılır.','Нарисованное хранится на этом устройстве.'],['a sıfırdan fərqli olmalıdır','a не должно быть нулём'],
+['Məntiq oyunları','Логические игры'],['. Düzgün tapdıqca çətinlik artır.','. Чем больше верных ответов, тем сложнее.'],['Ədədi ardıcıllıq','Числовая последовательность'],['Düzgündür! +3 XP','Верно! +3 XP'],
+['Hələ olmadı. İpucu: qonşu ədədlər arasındakı fərqə (və ya neçə dəfə artdığına) bax.','Пока не вышло. Подсказка: посмотри на разницу между соседними числами (или во сколько раз они растут).'],
+['Yaddaş kartları','Карточки памяти'],['Gediş:','Ходы:'],['Əla! Hamısını tapdın.','Отлично! Ты нашёл все пары.'],['Yenidən başla','Начать заново'],
+['Öyrənilib:','Выучено:'],['Bilmədiyin sözlər daha tez-tez gəlir.','Слова, которые ты не знаешь, встречаются чаще.'],['Bilirdim','Знал(а)'],['Bilmirdim','Не знал(а)'],['Tərcüməni göstər','Показать перевод'],
+['Valideyn görünüşü','Родительский обзор'],['Bu demoda yalnız bu cihazdakı məlumat göstərilir. Real valideyn hesabları üçün server lazımdır.','Здесь показаны данные только с этого устройства. Для настоящих родительских аккаунтов нужен сервер.'],
+['Bugün:','Сегодня:'],[' tapşırıq<br>',' заданий<br>'],['Ümumi XP:','Всего XP:'],['Müstəqil həll:','Решено самостоятельно:'],['Səhvlər dəftərində:','В тетради ошибок:'],['(təkrar vaxtı gələn:','(пора повторить:'],
+['Mövzular','Темы'],['Diqqət tələb edən mövzular:','Темы, требующие внимания:'],['Hələ zəif mövzu aşkarlanmayıb.','Слабых тем пока не выявлено.'],
+['Yeni versiya var:','Доступна новая версия:'],['Yenilikləri almaq üçün yenilə.','Обновись, чтобы получить новое.'],
+['ZəkaYolu AI-yə xoş gəldin','Добро пожаловать в ZəkaYolu AI'],['Ad və sinfini yaz. Tapşırıqlar sinfinə uyğun seçiləcək.','Укажи имя и класс. Задания подберутся под твой класс.'],['Sinifini seç','Выбери класс'],
+['PIN (istəyə görə, 4 rəqəm)','PIN-код (по желанию, 4 цифры)'],['Məlumat yalnız bu cihazda saxlanır, serverə göndərilmir.','Данные хранятся только на этом устройстве и не отправляются на сервер.'],
+['Adını yaz, sinfini seç; PIN yazırsansa, 4 rəqəm olsun.','Введи имя, выбери класс; если задаёшь PIN, он должен состоять из 4 цифр.'],['PIN kodunu daxil et','Введи PIN-код'],['PIN yanlışdır','Неверный PIN'],['Daxil ol','Войти'],['Salam,','Привет,'],
+['PIN (4 rəqəm)','PIN-код (4 цифры)'],['PIN-i sil','Удалить PIN'],['Kilidlə','Заблокировать'],['PIN saxlanıldı','PIN сохранён'],['PIN 4 rəqəm olmalıdır','PIN должен состоять из 4 цифр'],
+['Tətbiqi paylaş','Поделиться приложением'],['Tətbiqi dostuna göndər: yükləmə linki aşağıdadır.','Отправь приложение другу: ссылка для скачивания ниже.'],['Linki kopyala','Скопировать ссылку'],['Paylaş','Поделиться'],['Link kopyalandı','Ссылка скопирована'],
+['Ana','Главная'],['Dərs','Урок'],['Lövhə','Доска'],['Oyun','Игры'],['Dillər','Языки'],['Səhvlər','Ошибки'],['Valideyn','Родитель'],['Ayarlar','Настройки'],['Adın','Твоё имя'],['Görünüş','Внешний вид'],['Açıq','Светлая'],['Tünd','Тёмная'],
+['Başla','Начать'],['Sinif','Класс'],['Saxla','Сохранить'],['Sonra','Позже'],['Yenilə','Обновить']
+].sort((a,b)=>b[0].length-a[0].length);
+const tr=h=>{if(S.lang!=='ru')return h;for(const[k,v]of RU){if(!/\s|[<:.=,]/.test(k)&&k.length<=8)h=h.split('>'+k+'<').join('>'+v+'<');else h=h.split(k).join(v)}return h};
+const repo=()=>String(typeof REPO==='string'&&!REPO.startsWith('__')?REPO:'drnaghiyev/zekayolu-ai');
+const dlink=()=>'https://github.com/'+repo()+'/releases/latest';
+function shc(){return `<div class="card"><h2>Tətbiqi paylaş</h2><p class="mut">Tətbiqi dostuna göndər: yükləmə linki aşağıdadır.</p><p><input class="in" readonly value="${dlink()}" onfocus="this.select()"></p><p><button class="btn" onclick="A.share()">Paylaş</button> <button class="btn g" onclick="A.copyLink()">Linki kopyala</button></p><p class="mut" id="shm">${SM}</p></div>`}
+function onb(){
+ const lg=`<p><button class="btn ${S.lang==='ru'?'g':''}" onclick="A.lang('az')">Azərbaycan</button> <button class="btn ${S.lang==='ru'?'':'g'}" onclick="A.lang('ru')">Русский</button></p>`;
+ if(S.gr&&S.pin&&!UNL)return `<div class="card hero ob">${lg}<h1>Salam, ${esc(S.name)}!</h1><p>${gs(S.gr)}</p><p>PIN kodunu daxil et</p><input id="pn" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter')A.unlock()">${PE?'<p><b>PIN yanlışdır</b></p>':''}<p><button class="btn" onclick="A.unlock()">Daxil ol</button></p></div>`;
+ return `<div class="card hero ob">${lg}<h1>ZəkaYolu AI-yə xoş gəldin</h1><p>Ad və sinfini yaz. Tapşırıqlar sinfinə uyğun seçiləcək.</p><p><label>Adın<br><input id="rn" class="in" value="${esc(S.name||'')}" autocomplete="off"></label></p><p><label>Sinifini seç<br><select id="rg" class="in">${DG?'':'<option value="">—</option>'}${gopt(DG)}</select></label></p><p><label>PIN (istəyə görə, 4 rəqəm)<br><input id="rp" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label></p>${ER?`<p><b>${ER}</b></p>`:''}<p><button class="btn" onclick="A.reg()">Başla</button></p><p class="mut">Məlumat yalnız bu cihazda saxlanır, serverə göndərilmir.</p></div>`}
+Object.assign(A,{
+lang(v){S.lang=v;sv();render()},
+reg(){const n=($('rn').value||'').trim(),g=+$('rg').value,p=($('rp').value||'').trim();
+ if(!n||!g||(p&&!/^\d{4}$/.test(p))){ER='Adını yaz, sinfini seç; PIN yazırsansa, 4 rəqəm olsun.';S.name=n;DG=g;return render()}
+ if(S.gr&&S.gr!==g){S.done={};S.skip={};S.cur=null}
+ S.name=n;S.gr=g;S.pin=p?hp(p):'';S.gl=Math.max(S.gl||0,glv(g));UNL=true;ER='';tab='home';sv();render()},
+unlock(){const v=($('pn')||{}).value||'';if(hp(v)===S.pin){UNL=true;PE=0}else PE=1;render()},
+setgr(v){v=+v;if(!v||v===S.gr)return;S.gr=v;S.done={};S.skip={};S.cur=null;S.gl=Math.max(S.gl||0,glv(v));sv();render()},
+setpin(){const p=($('sp')||{}).value||'';if(/^\d{4}$/.test(p)){S.pin=hp(p);UNL=true;PM='PIN saxlanıldı';sv()}else PM='PIN 4 rəqəm olmalıdır';render()},
+delpin(){S.pin='';PM='';sv();render()},
+lock(){if(S.pin){UNL=false;render()}},
+async share(){const u=dlink(),x={title:'ZəkaYolu AI',text:'ZəkaYolu AI: məktəbli üçün ağıllı dərs köməkçisi',url:u};try{if(navigator.share){await navigator.share(x);return}}catch(e){if(e&&e.name==='AbortError')return}A.copyLink()},
+async copyLink(){const u=dlink();let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}SM=ok?'Link kopyalandı':u;const m=$('shm');if(m)m.textContent=tr(SM)}
+});
+
 const fb=c=>c.fb?`<div class="fb ${c.fb.t}">${c.fb.m}${c.fb.easy?'<p><button class="btn g" onclick="A.easy()">Sadə tapşırıq ver</button></p>':''}</div>`:'';
 function home(){const p=plan(),d=p.filter(i=>S.done[i]).length,due=Object.keys(S.nb).filter(i=>S.nb[i].due<=td()),h=new Date().getHours(),g=h<12?'Sabahın xeyir':h<18?'Günün xeyir':'Axşamın xeyir',lv=Math.floor(S.xp/50)+1,live=S.cur&&S.cur.mode!=='done';
- const tps=[...new Set(Object.values(T).map(t=>t.tp))];
- return `<div class="card hero"><h1>${g}, ${esc(S.name||'dost')}!</h1><span class="chip">Səviyyə ${lv}</span> <span class="chip">${S.xp} XP</span>
+ const tps=TPs();
+ return `<div class="card hero"><h1>${g}, ${esc(S.name||'dost')}!</h1><span class="chip">${gs(S.gr)}</span> <span class="chip">Səviyyə ${lv}</span> <span class="chip">${S.xp} XP</span>
  <h2>Bugünkü plan: ${d} / ${p.length}</h2><div class="bar"><i style="width:${d/p.length*100}%"></i></div>
  <ul class="pl">${p.map(i=>`<li data-s="${i[0]}" class="${S.done[i]?'dn':''}"><span>${S.done[i]?'✓':'○'}</span><b>${T[i].s}</b>: ${T[i].tp}</li>`).join('')}</ul>
  ${d===p.length?'<p><b>Bugünkü plan tamamdır.</b> Fasilə vaxtıdır.</p>':`<button class="btn" onclick="A.go()">${live?'Qaldığın yerdən davam et':'Dərsə başla'}</button>`}</div>
@@ -126,17 +335,21 @@ function lesson(){const c=S.cur;
 function nbv(){const k=Object.keys(S.nb);
  return `<div class="card"><h1>Səhvlər dəftəri</h1><p class="mut">Təkrar aralığı: 1, 3, 7, 14 və 30 gün. Müstəqil düzgün cavab növbəti aralığa keçirir.</p></div>`+(k.length?k.map(i=>{const e=S.nb[i],t=T[i],du=e.due<=td();return `<div class="card"><span class="chip">${t.tp}</span><p><b>${t.q}</b></p><p>Cavabın: ${esc(e.last)}<br>Düzgün cavab: ${t.a}<br>Səhv sayı: ${e.n}</p><p class="mut">${du?'Təkrar vaxtıdır':'Növbəti təkrar: '+e.due}</p>${du?`<button class="btn" onclick="A.start('${i}',1)">Təkrar et</button>`:''}</div>`}).join(''):'<div class="card">Hələ səhv yoxdur. Bir tapşırıqda səhv etsən, burada görünəcək.</div>')}
 function sett(){return `<div class="card"><h1>Ayarlar</h1><p><label>Adın<br><input class="in" value="${esc(S.name)}" onchange="A.set('name',this.value)"></label></p>
+ <p><label>Sinif<br><select onchange="A.setgr(this.value)">${gopt(S.gr)}</select></label></p>
+ <p><label>Dil / Язык<br><select onchange="A.lang(this.value)"><option value="az" ${S.lang!=='ru'?'selected':''}>Azərbaycan</option><option value="ru" ${S.lang==='ru'?'selected':''}>Русский</option></select></label></p>
+ <p><label>PIN (4 rəqəm)<br><input id="sp" class="in" style="width:140px" type="password" inputmode="numeric" maxlength="4" placeholder="${S.pin?'••••':'—'}"></label> <button class="btn g" onclick="A.setpin()">Saxla</button>${S.pin?' <button class="btn g" onclick="A.delpin()">PIN-i sil</button> <button class="btn g" onclick="A.lock()">Kilidlə</button>':''}<br><span class="mut">${PM}</span></p>
  <p><label>Gündəlik vaxt<br><select onchange="A.set('min',this.value)">${[15,30,45,60].map(x=>`<option value="${x}" ${S.min===x?'selected':''}>${x} dəqiqə</option>`).join('')}</select></label></p>
  <p><label>Görünüş<br><select onchange="A.set('theme',this.value)"><option value="">Avtomatik</option><option value="light" ${S.theme==='light'?'selected':''}>Açıq</option><option value="dark" ${S.theme==='dark'?'selected':''}>Tünd</option></select></label></p>
  <button class="btn g" onclick="A.reset()">${rs?'Əminsən? Yenə bas':'Bütün irəliləyişi sıfırla'}</button></div>
- ${remc()}<div class="card"><h2>Bu demo haqqında</h2><p class="mut">Bu versiyada real AI qoşulmayıb. İpucu və izahlar əvvəlcədən hazırlanmış orijinal məzmundur, məntiq isə qaydalarla işləyir. Məlumat yalnız bu brauzerdə saxlanır, serverə göndərilmir.</p></div>`}
-function render(){const r=document.documentElement;S.theme?r.setAttribute('data-theme',S.theme):r.removeAttribute('data-theme');
- $('nav').innerHTML='<div class="brand">ZəkaYolu<small>AI</small></div>'+[['home','🏠','Ana'],['lesson','📚','Dərs'],['wb','🖍️','Lövhə'],['gm','🧩','Oyun'],['lg','🔤','Dillər'],['nb','📓','Səhvlər'],['pr','👪','Valideyn'],['set','⚙️','Ayarlar']].map(x=>`<button class="${tab===x[0]?'on':''}" onclick="A.tab('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
- $('main').innerHTML={home:()=>home()+ach(),lesson,nb:nbv,set:sett,wb:wbv,gm:gmv,lg:lgv,pr:prv}[tab]();if(tab!==lt){window.scrollTo(0,0);lt=tab}if(tab==='wb')wbi()}
+ ${shc()}${remc()}<div class="card"><h2>Bu demo haqqında</h2><p class="mut">Bu versiyada real AI qoşulmayıb. İpucu və izahlar əvvəlcədən hazırlanmış orijinal məzmundur, məntiq isə qaydalarla işləyir. Məlumat yalnız bu brauzerdə saxlanır, serverə göndərilmir.</p></div>`}
+function render(){const r=document.documentElement;S.theme?r.setAttribute('data-theme',S.theme):r.removeAttribute('data-theme');r.lang=S.lang||'az';
+ if(!S.gr||(S.pin&&!UNL)){$('nav').innerHTML='';$('main').innerHTML=tr(onb());return}
+ $('nav').innerHTML=tr('<div class="brand">ZəkaYolu<small>AI</small></div>'+[['home','🏠','Ana'],['lesson','📚','Dərs'],['wb','🖍️','Lövhə'],['gm','🧩','Oyun'],['lg','🔤','Dillər'],['nb','📓','Səhvlər'],['pr','👪','Valideyn'],['set','⚙️','Ayarlar']].map(x=>`<button class="${tab===x[0]?'on':''}" onclick="A.tab('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join(''));
+ $('main').innerHTML=tr({home:()=>home()+ach(),lesson,nb:nbv,set:sett,wb:wbv,gm:gmv,lg:lgv,pr:prv}[tab]());if(tab!==lt){window.scrollTo(0,0);lt=tab}if(tab==='wb')wbi()}
 let lt='';
-const TP=[...new Set(Object.values(T).map(t=>t.tp))];
+const TPs=()=>[...new Set(plan().map(i=>T[i].tp))];
 const WB={col:'#4756d6',a:2,b:3,r:11,n:0,s:0,dr:null},G={q:null,m:null,f:'',ok:0},L={i:-1,s:0};
-const W=[['book','kitab'],['pen','qələm'],['apple','alma'],['school','məktəb'],['friend','dost'],['water','su'],['house','ev'],['sun','günəş']];
+const W=[['book','kitab','книга'],['pen','qələm','ручка'],['apple','alma','яблоко'],['school','məktəb','школа'],['friend','dost','друг'],['water','su','вода'],['house','ev','дом'],['sun','günəş','солнце']];
 function wsteps(){const{a,b,r}=WB;if(!a)return['a sıfırdan fərqli olmalıdır'];const d=r-b,x=d/a,f=n=>String(+n.toFixed(4)).replace('-','−'),sg=b<0?'−':'+';return[`${a}x ${sg} ${Math.abs(b)} = ${r}`,`${a}x = ${r} ${b<0?'+':'−'} ${Math.abs(b)} = ${f(d)}`,`x = ${f(d)} : ${a} = ${f(x)}`,`Yoxlama: ${a} · ${f(x)} ${sg} ${Math.abs(b)} = ${f(a*x+b)}`]}
 function wbv(){const st=wsteps(),n=Math.min(WB.n,st.length-1),inp=k=>`<input class="in sm" type="number" value="${WB[k]}" onchange="WB.${k}=+this.value||0;WB.n=0">`;
  return `<div class="card"><h1>Virtual lövhə</h1><p class="mut">Tənlik: ax + b = r. Müəllim addımları ardıcıl göstərir, hesablama qaydalarla aparılır.</p><p>${inp('a')} x + ${inp('b')} = ${inp('r')}</p><button class="btn" onclick="WB.n=0;WB.s=1;render()">Addımları göstər</button>${WB.s?st.slice(0,n+1).map(x=>`<div class="fb">${x}</div>`).join('')+(n<st.length-1?'<button class="btn g" onclick="WB.n++;render()">Növbəti addım</button>':''):''}</div>
@@ -158,8 +371,8 @@ function gmv(){if(!G.q)gseq();if(!G.m)gmem();const m=G.m,up=i=>m.o.includes(i)||
 function lpick(){const bx=S.lw||{};let min=9,c=[];W.forEach((w,i)=>{const b=bx[w[0]]||0;if(b<min){min=b;c=[i]}else if(b===min)c.push(i)});if(c.length>1)c=c.filter(i=>i!==L.i);L.i=c[Math.floor(Math.random()*c.length)];L.s=0}
 A.lk=k=>{const w=W[L.i][0],b=S.lw=S.lw||{};b[w]=k?Math.min((b[w]||0)+1,3):0;if(k)S.xp+=1;sv();lpick();render()};
 function lgv(){if(L.i<0)lpick();const w=W[L.i],bx=S.lw||{},n=W.filter(x=>(bx[x[0]]||0)>=3).length;
- return `<div class="card"><h1>İngilis dili: sözlər</h1><p class="mut">Öyrənilib: ${n} / ${W.length}. Bilmədiyin sözlər daha tez-tez gəlir.</p><div class="fb"><div style="font-size:30px;font-weight:800">${w[0]}</div>${L.s?`<div style="font-size:22px">${w[1]}</div>`:''}</div>${L.s?'<button class="btn" onclick="A.lk(1)">Bilirdim</button> <button class="btn g" onclick="A.lk(0)">Bilmirdim</button>':'<button class="btn" onclick="L.s=1;render()">Tərcüməni göstər</button>'}</div>`}
-function prv(){const p=plan(),d=p.filter(i=>S.done[i]).length,k=Object.keys(S.nb),du=k.filter(i=>S.nb[i].due<=td()).length,rows=TP.map(x=>{const m=S.m[x];return[x,m&&m.tot>=2?Math.round(m.ok/m.tot*100):null]}),weak=rows.filter(r=>r[1]!==null&&r[1]<60).map(r=>r[0]);
+ return `<div class="card"><h1>İngilis dili: sözlər</h1><p class="mut">Öyrənilib: ${n} / ${W.length}. Bilmədiyin sözlər daha tez-tez gəlir.</p><div class="fb"><div style="font-size:30px;font-weight:800">${w[0]}</div>${L.s?`<div style="font-size:22px">${S.lang==='ru'?w[2]:w[1]}</div>`:''}</div>${L.s?'<button class="btn" onclick="A.lk(1)">Bilirdim</button> <button class="btn g" onclick="A.lk(0)">Bilmirdim</button>':'<button class="btn" onclick="L.s=1;render()">Tərcüməni göstər</button>'}</div>`}
+function prv(){const p=plan(),d=p.filter(i=>S.done[i]).length,k=Object.keys(S.nb),du=k.filter(i=>S.nb[i].due<=td()).length,rows=TPs().map(x=>{const m=S.m[x];return[x,m&&m.tot>=2?Math.round(m.ok/m.tot*100):null]}),weak=rows.filter(r=>r[1]!==null&&r[1]<60).map(r=>r[0]);
  return `<div class="card"><h1>Valideyn görünüşü</h1><p class="mut">Bu demoda yalnız bu cihazdakı məlumat göstərilir. Real valideyn hesabları üçün server lazımdır.</p><p>Bugün: ${d} / ${p.length} tapşırıq<br>Ümumi XP: ${S.xp}<br>Müstəqil həll: ${S.ind||0}<br>Səhvlər dəftərində: ${k.length} (təkrar vaxtı gələn: ${du})</p></div><div class="card"><h2>Mövzular</h2>${rows.map(r=>`<p>${r[0]}: ${r[1]===null?'<span class="mut">Qiymətləndirmə davam edir</span>':'<b>'+r[1]+'%</b>'}</p>`).join('')}<p>${weak.length?'Diqqət tələb edən mövzular: <b>'+weak.join(', ')+'</b>':'Hələ zəif mövzu aşkarlanmayıb.'}</p></div>`}
 function ach(){const wl=Object.values(S.lw||{}).filter(b=>b>=3).length,B=[['🌱','İlk addım',S.xp>0],['🔁','Səhvdən öyrənən',(S.fx||0)>0],['💡','Müstəqil həllçi',(S.ind||0)>=3],['🧩','Məntiq ustası',(S.gc||0)>=3],['🔤','Söz kolleksiyaçısı',wl>=3],['🖍️','Lövhə rəssamı',(S.wb||[]).length>0]];
  return `<div class="card"><h2>Nailiyyətlərim</h2>${B.map(b=>`<span class="chip" style="margin:0 6px 6px 0;${b[2]?'':'opacity:.5'}">${b[2]?b[0]:'🔒'} ${b[1]}</span>`).join('')}</div>`}
@@ -172,8 +385,8 @@ const quiet=n=>{const r=R(),a=tm(r.qs),b=tm(r.qe);return a>b?(n>=a||n<b):(n>=a&&
 const pend=()=>plan().some(i=>!S.done[i])||Object.values(S.nb).some(e=>e.due<=td());
 function ring(test){const r=R(),left=plan().filter(i=>!S.done[i]).length,m=(test?'Sınaq. ':'')+(left?'Bugünkü dərs planın hazırdır. '+left+' tapşırıq səni gözləyir.':'Təkrar vaxtı gələn səhvlərin var.');
  if(r.snd)beep();
- $('rb').innerHTML=`<b>Dərs vaxtıdır!</b><span>${m}</span><button class="btn" onclick="A.rgo()">İndi başla</button><button class="btn g" onclick="A.snz(10)">10 dəq sonra</button><button class="btn g" onclick="A.snz(30)">30 dəq sonra</button>`;$('rb').hidden=false;
- try{if('Notification' in window&&Notification.permission==='granted')new Notification('ZəkaYolu AI',{body:m,tag:'zy-daily'})}catch(e){}}
+ $('rb').innerHTML=`<b>Dərs vaxtıdır!</b><span>${m}</span><button class="btn" onclick="A.rgo()">İndi başla</button><button class="btn g" onclick="A.snz(10)">10 dəq sonra</button><button class="btn g" onclick="A.snz(30)">30 dəq sonra</button>`;$('rb').innerHTML=tr($('rb').innerHTML);$('rb').hidden=false;
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('ZəkaYolu AI',{body:tr(m),tag:'zy-daily'})}catch(e){}}
 function tick(){const r=R();if(!r.on)return;const n=S.rn&&S.rn.d===td()?S.rn:(S.rn={d:td(),n:0,l:0,z:0}),nm=tm(nowT()),now=Date.now();
  if(!r.we&&(wd()==='Sat'||wd()==='Sun'))return;
  if(quiet(nm)||nm<tm(r.t)||now<n.z||!pend()||n.n>=r.max)return;
@@ -190,7 +403,7 @@ const APP_VERSION='__APP_VERSION__',REPO='__GITHUB_REPO__';let UPD=null,LC=0;
 const vnum=v=>String(v).replace(/^v/,'').split('.').map(x=>parseInt(x,10)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 function showUpd(){let b=$('ub');if(!b){b=document.createElement('div');b.id='ub';b.className='rb ub';document.body.appendChild(b)}
- b.innerHTML=`<b>Yeni versiya var: ${esc(UPD.v)}</b><span>${esc(UPD.note||'Yenilikləri almaq üçün yenilə.')}</span><button class="btn" onclick="A.upd()">Yenilə</button><button class="btn g" onclick="$('ub').hidden=true">Sonra</button>`;b.hidden=false}
+ b.innerHTML=`<b>Yeni versiya var: ${esc(UPD.v)}</b><span>${esc(UPD.note||'Yenilikləri almaq üçün yenilə.')}</span><button class="btn" onclick="A.upd()">Yenilə</button><button class="btn g" onclick="$('ub').hidden=true">Sonra</button>`;b.innerHTML=tr(b.innerHTML);b.hidden=false}
 A.upd=()=>{const B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;B?B.open({url:UPD.url}):window.open(UPD.url,'_blank')};
 async function chkUpd(){if(APP_VERSION.startsWith('__')||Date.now()-LC<18e5)return;LC=Date.now();
  try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();if(!newer(j.tag_name,APP_VERSION))return;
