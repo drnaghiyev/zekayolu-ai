@@ -1,0 +1,6 @@
+{
+  "appId": "az.zekayolu.app",
+  "appName": "ZəkaYolu AI",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
