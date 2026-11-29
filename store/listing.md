@@ -12,7 +12,7 @@ Qrafika: `icon-512.png`, `feature-1024x500.png`, `screen-1…8.png` (1080×1920)
 
 **Ad (30):** ZəkaYolu AI: Dərs və testlər
 
-**Qısa təsvir (80):** 1–11-ci siniflər üçün dərslər, saysız tapşırıq, imtahan məşqi və səhvlər dəftəri.
+**Qısa təsvir (80):** 1–11-ci siniflər üçün dərslər, saysız tapşırıq, imtahan məşqi, səhvlər dəftəri
 
 **Tam təsvir:**
 ZəkaYolu AI məktəblilər üçün şəxsi dərs köməkçisidir. Riyaziyyat, Azərbaycan dili, ingilis dili, fizika və kimya üzrə 1–11-ci siniflərin mövzuları məktəb proqramının ardıcıllığı ilə düzülüb.
@@ -49,7 +49,7 @@ ZəkaYolu-dakı izahlar və tapşırıqlar tətbiqin öz məzmunudur. Rəsmi də
 
 **Название:** ZəkaYolu AI: уроки и тесты
 
-**Краткое описание:** Уроки для 1–11 классов, бесконечные задания, подготовка к экзаменам и работа над ошибками.
+**Краткое описание:** Уроки для 1–11 классов, бесконечные задания, тесты и работа над ошибками
 
 **Полное описание:**
 ZəkaYolu AI — персональный помощник в учёбе для школьников. Темы по математике, азербайджанскому и английскому языкам, физике и химии для 1–11 классов расположены в порядке школьной программы.
