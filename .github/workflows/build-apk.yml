@@ -4,6 +4,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versiya (məs. v2.0.1). Boş qalsa, yalnız test APK yığılır.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -27,12 +32,13 @@ jobs:
         env:
           KS: ${{ secrets.KEYSTORE_BASE64 }}
           RT: ${{ secrets.RELEASES_TOKEN }}
+          IN: ${{ github.event.inputs.version }}
         run: |
           if [ -z "$KS" ]; then
             echo "::error::KEYSTORE_BASE64 secret yoxdur. README-dəki 3-cü addıma bax."
             exit 1
           fi
-          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ -z "$RT" ]; then
+          if { [ "$GITHUB_REF_TYPE" = "tag" ] || [ -n "$IN" ]; } && [ -z "$RT" ]; then
             echo "::error::RELEASES_TOKEN secret yoxdur. README-dəki 'Gizli kod, açıq yeniləmə' bölməsinə bax."
             exit 1
           fi
@@ -41,8 +47,14 @@ jobs:
         run: node tests/run.js
 
       - name: Versiyanı təyin et
+        env:
+          IN: ${{ github.event.inputs.version }}
         run: |
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; else TAG="v0.0.0-test"; fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; REL=1
+          elif [ -n "$IN" ]; then TAG="v${IN#v}"; REL=1
+          else TAG="v0.0.0-test"; REL=0; fi
+          if [ "$REL" = 1 ] && ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then echo "::error::Versiya v1.2.3 formatında olmalıdır: $TAG"; exit 1; fi
+          echo "REL=$REL" >> "$GITHUB_ENV"
           RR="${{ vars.RELEASE_REPO }}"; [ -z "$RR" ] && RR="${GITHUB_REPOSITORY_OWNER}/zekayolu-releases"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_REPO=$RR" >> "$GITHUB_ENV"
@@ -86,7 +98,7 @@ jobs:
       # Kod gizli repozitoriyada qalır; APK açıq "releases" repozitoriyasına yüklənir,
       # tətbiq yenilikləri oradan yoxlayır və endirir.
       - name: Release yarat (açıq releases repozitoriyasında)
-        if: github.ref_type == 'tag'
+        if: env.REL == '1'
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
@@ -98,17 +110,17 @@ jobs:
       # Köhnə versiyalar (v1.x) yeniliyi bu repozitoriyada axtarır. Repo hələ açıq olanda
       # buraxılan versiya onlara da çatsın deyə APK burada da saxlanılır.
       - name: Release (mənbə repozitoriyasında, köhnə versiyalar üçün)
-        if: github.ref_type == 'tag'
+        if: env.REL == '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" zekayolu-ai.apk --title "ZəkaYolu AI $TAG" \
+          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "ZəkaYolu AI $TAG" \
             --notes "$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber
 
       - name: Test build (tag olmadıqda)
-        if: github.ref_type != 'tag'
+        if: env.REL != '1'
         uses: actions/upload-artifact@v4
         with:
           name: zekayolu-ai-test

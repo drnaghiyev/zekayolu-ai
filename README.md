@@ -64,11 +64,8 @@ Secret-lər: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` (zekayolu), `KE
 ## Yeni versiya buraxmaq
 
 1. Dəyiş və commit et. **Commit mesajının ilk sətri şagirdə yenilik qeydi kimi görünür.**
-2. Tag göndər:
-   ```
-   git tag v2.0.1
-   git push origin v2.0.1
-   ```
+2. GitHub-da `Actions` → `APK yarat və Release-ə yüklə` → **Run workflow** düyməsini bas, versiyanı yaz (məs. `v2.0.1`) və təsdiqlə.
+   Və ya tag göndər: `git tag v2.0.1 && git push origin v2.0.1`.
 3. GitHub testləri işlədir, APK yığır və onu `zekayolu-releases`-ə yükləyir.
 4. Telefonda tətbiq açılanda (və hər 6 saatdan bir) yeni versiya yoxlanılır və **Yenilə** düyməsi çıxır.
 
