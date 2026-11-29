@@ -1,12 +1,15 @@
 name: APK yarat və Release-ə yüklə
 
+# İki versiya yığılır:
+#  - zekayolu-ai.apk  → GitHub (açıq zekayolu-releases), tətbiq özü yenilik yoxlayır
+#  - zekayolu-ai.aab  → Google Play (Play qaydasına görə yenilik yoxlaması söndürülüb)
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versiya (məs. v2.0.1). Boş qalsa, yalnız test APK yığılır.'
+        description: 'Versiya (məs. v2.0.1). Boş qalsa, yalnız test yığımı olur.'
         required: false
         default: ''
 
@@ -21,12 +24,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Açarların olduğunu yoxla
         env:
@@ -35,7 +38,7 @@ jobs:
           IN: ${{ github.event.inputs.version }}
         run: |
           if [ -z "$KS" ]; then
-            echo "::error::KEYSTORE_BASE64 secret yoxdur. README-dəki 3-cü addıma bax."
+            echo "::error::KEYSTORE_BASE64 secret yoxdur. README-dəki imza açarı bölməsinə bax."
             exit 1
           fi
           if { [ "$GITHUB_REF_TYPE" = "tag" ] || [ -n "$IN" ]; } && [ -z "$RT" ]; then
@@ -49,51 +52,76 @@ jobs:
       - name: Versiyanı təyin et
         env:
           IN: ${{ github.event.inputs.version }}
+          RR_VAR: ${{ vars.RELEASE_REPO }}
         run: |
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; REL=1
           elif [ -n "$IN" ]; then TAG="v${IN#v}"; REL=1
           else TAG="v0.0.0-test"; REL=0; fi
           if [ "$REL" = 1 ] && ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then echo "::error::Versiya v1.2.3 formatında olmalıdır: $TAG"; exit 1; fi
-          echo "REL=$REL" >> "$GITHUB_ENV"
-          RR="${{ vars.RELEASE_REPO }}"; [ -z "$RR" ] && RR="${GITHUB_REPOSITORY_OWNER}/zekayolu-releases"
-          echo "TAG=$TAG" >> "$GITHUB_ENV"
-          echo "RELEASE_REPO=$RR" >> "$GITHUB_ENV"
+          RR="$RR_VAR"; [ -z "$RR" ] && RR="${GITHUB_REPOSITORY_OWNER}/zekayolu-releases"
+          { echo "REL=$REL"; echo "TAG=$TAG"; echo "RELEASE_REPO=$RR"; } >> "$GITHUB_ENV"
           sed -i "s/__APP_VERSION__/${TAG#v}/; s#__RELEASE_REPO__#${RR}#" www/index.html
 
       - run: npm install
 
-      - run: npx cap add android
-
-      - name: Android versiya nömrəsi
+      - name: Android layihəsi və ikonlar
         run: |
+          npx cap add android
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#5b5ce6' --iconBackgroundColorDark '#0d1021' \
+            --splashBackgroundColor '#5b5ce6' --splashBackgroundColorDark '#0d1021'
+          M=android/app/src/main/AndroidManifest.xml
+          # Android 11+: səsləndirmə xidmətini görmək üçün
+          grep -q 'INTENT_ACTION_TTS_SERVICE\|android.intent.action.TTS_SERVICE' "$M" || \
+            sed -i 's#</manifest>#    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n        </intent>\n    </queries>\n</manifest>#' "$M"
           F=android/app/build.gradle
-          sed -i "s/versionCode 1/versionCode ${GITHUB_RUN_NUMBER}/; s/versionName \"1.0\"/versionName \"${TAG#v}\"/" "$F"
-          grep -n "versionCode\|versionName" "$F"
+          sed -i "s/versionCode 1$/versionCode ${GITHUB_RUN_NUMBER}/; s/versionCode = 1$/versionCode = ${GITHUB_RUN_NUMBER}/; s/versionName \"1.0\"/versionName \"${TAG#v}\"/; s/versionName = \"1.0\"/versionName = \"${TAG#v}\"/" "$F"
+          grep -n "versionCode\|versionName\|targetSdk" "$F" android/variables.gradle || true
 
-      - run: npx cap sync android
-
-      - name: APK yığ
-        run: cd android && ./gradlew assembleRelease
-
-      - name: APK imzala
+      - name: İmza açarını hazırla
         env:
           KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: echo "$KS" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: GitHub APK (yeniləmə yoxlaması ilə)
+        env:
           KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
-          KS_PASS=$(printf %s "$KS_PASS" | tr -d '[:space:]')
-          KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]')
-          export KS_PASS KEY_PASS
-          echo "$KS" | tr -d '[:space:]' | base64 -d > release.keystore
+          KS_PASS=$(printf %s "$KS_PASS" | tr -d '[:space:]'); KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]'); export KS_PASS KEY_PASS
+          sed -i "s/__DIST__/github/" www/index.html
+          npx cap sync android
+          (cd android && ./gradlew assembleRelease)
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
           "$BT/zipalign" -p -f 4 "$IN" aligned.apk
-          "$BT/apksigner" sign --ks release.keystore --ks-pass env:KS_PASS \
-            --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS \
-            --out zekayolu-ai.apk aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.keystore" --ks-pass env:KS_PASS \
+            --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out zekayolu-ai.apk aligned.apk
           "$BT/apksigner" verify zekayolu-ai.apk
-          rm release.keystore
+
+      - name: Google Play AAB (yeniləməni Play edir)
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KS_PASS=$(printf %s "$KS_PASS" | tr -d '[:space:]'); KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]')
+          sed -i "s/window.DIST='github'/window.DIST='play'/" www/index.html
+          grep -q "window.DIST='play'" www/index.html
+          npx cap sync android
+          (cd android && ./gradlew bundleRelease)
+          cp android/app/build/outputs/bundle/release/app-release.aab zekayolu-ai.aab
+          jarsigner -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+            -sigalg SHA256withRSA -digestalg SHA-256 zekayolu-ai.aab "$KEY_ALIAS"
+          jarsigner -verify zekayolu-ai.aab | tail -1
+          rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Play faylını saxla (gizli, yalnız Actions-da)
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-play-${{ env.TAG }}
+          path: zekayolu-ai.aab
 
       # Kod gizli repozitoriyada qalır; APK açıq "releases" repozitoriyasına yüklənir,
       # tətbiq yenilikləri oradan yoxlayır və endirir.
@@ -102,24 +130,32 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
-          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" \
-            --title "ZəkaYolu AI $TAG" \
-            --notes "$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')" \
+          NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
+          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" --title "ZəkaYolu AI $TAG" --notes "$NOTES" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber --repo "$RELEASE_REPO"
 
-      # Köhnə versiyalar (v1.x) yeniliyi bu repozitoriyada axtarır. Repo hələ açıq olanda
-      # buraxılan versiya onlara da çatsın deyə APK burada da saxlanılır.
+      - name: Məxfilik siyasətini açıq repozitoriyada yenilə
+        if: env.REL == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          SHA=$(gh api "repos/$RELEASE_REPO/contents/PRIVACY.md" -q .sha 2>/dev/null || true)
+          gh api -X PUT "repos/$RELEASE_REPO/contents/PRIVACY.md" -f message="Məxfilik siyasəti ($TAG)" \
+            -f content="$(base64 -w0 PRIVACY.md)" ${SHA:+-f sha="$SHA"} -q .content.html_url
+
+      # Köhnə versiyalar (v1.x) yeniliyi bu repozitoriyada axtarır.
       - name: Release (mənbə repozitoriyasında, köhnə versiyalar üçün)
         if: env.REL == '1'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "ZəkaYolu AI $TAG" \
-            --notes "$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')" \
+          NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
+          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "ZəkaYolu AI $TAG" --notes "$NOTES" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber
 
-      - name: Test build (tag olmadıqda)
+      - name: Test APK (versiyasız yığım)
         if: env.REL != '1'
         uses: actions/upload-artifact@v4
         with:

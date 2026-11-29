@@ -10,7 +10,7 @@ Bunların hamısı **yalnız telefonun daxili yaddaşında** saxlanılır.
 **Nə göndərilmir.** Heç bir şəxsi məlumat serverə, reklam şirkətlərinə və ya üçüncü tərəflərə göndərilmir. Tətbiqdə reklam, analitika və izləmə yoxdur.
 
 **İnternet bağlantısı yalnız bu hallarda istifadə olunur:**
-- yeni versiyanın olub-olmadığını yoxlamaq üçün GitHub-a sorğu (şəxsi məlumat göndərilmir);
+- GitHub-dan yüklənən versiyada yeni versiyanın olub-olmadığını yoxlamaq üçün GitHub-a sorğu (şəxsi məlumat göndərilmir; Google Play versiyasında bu yoxlama yoxdur);
 - şriftlərin yüklənməsi (Google Fonts);
 - istifadəçi özü bassa, rəsmi elektron dərslik portalının (e-derslik.edu.az) açılması.
 
@@ -18,4 +18,16 @@ Bunların hamısı **yalnız telefonun daxili yaddaşında** saxlanılır.
 
 **Məlumatı silmək.** Ayarlar → "Bütün irəliləyişi sıfırla" və ya tətbiqi silmək bütün məlumatı silir.
 
-**Valideynlər üçün.** Tətbiqi uşağa quraşdırmaqla valideyn bu şərtlərlə razılaşır. Suallar üçün: GitHub səhifəsi vasitəsilə əlaqə.
+**Valideynlər üçün.** Tətbiqi uşağa quraşdırmaqla valideyn bu şərtlərlə razılaşır.
+
+**Əlaqə.** Suallar üçün Google Play-dəki tərtibatçı e-poçtuna və ya https://github.com/drnaghiyev/zekayolu-releases/issues ünvanına yazın.
+
+---
+
+# ZəkaYolu AI — Политика конфиденциальности
+
+ZəkaYolu AI — образовательное приложение для детей. Мы не собираем никаких данных об ученике.
+Имя, класс, PIN-код (в зашифрованном виде), прогресс и настройки хранятся **только в памяти телефона** и никуда не отправляются.
+В приложении нет рекламы, аналитики и отслеживания. Интернет используется только для проверки новой версии, загрузки шрифтов
+и, по желанию пользователя, для открытия официального портала электронных учебников (e-derslik.edu.az).
+Удалить все данные можно в Настройках («Сбросить весь прогресс») или удалив приложение.

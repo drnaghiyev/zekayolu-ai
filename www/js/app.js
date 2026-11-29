@@ -380,12 +380,14 @@
   /* ---------- Yenilik yoxlaması (açıq releases repozitoriyası) ---------- */
   ZY.ver = () => (String(g.APP_VERSION || '').startsWith('__') ? 'dev' : g.APP_VERSION);
   ZY.relRepo = () => (String(g.RELEASE_REPO || '').startsWith('__') ? 'drnaghiyev/zekayolu-releases' : g.RELEASE_REPO);
-  ZY.dlink = () => `https://github.com/${ZY.relRepo()}/releases/latest`;
+  ZY.isPlay = () => g.DIST === 'play';
+  ZY.dlink = () => (ZY.isPlay() ? 'https://play.google.com/store/apps/details?id=az.zekayolu.app' : `https://github.com/${ZY.relRepo()}/releases/latest`);
   const vnum = v => String(v).replace(/^v/, '').split('.').map(x => parseInt(x, 10) || 0);
   const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   let lastChk = 0;
   async function chkUpd() {
-    if (ZY.ver() === 'dev' || Date.now() - lastChk < 18e5) return; lastChk = Date.now();
+    // Google Play versiyasında yeniləməni Play özü edir (Play qaydası: tətbiq özünü başqa yolla yeniləyə bilməz)
+    if (ZY.isPlay() || ZY.ver() === 'dev' || Date.now() - lastChk < 18e5) return; lastChk = Date.now();
     try {
       const r = await fetch(`https://api.github.com/repos/${ZY.relRepo()}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) return;
       const j = await r.json(); if (!newer(j.tag_name, ZY.ver())) return;

@@ -23,6 +23,7 @@ for (const lang of ['az', 'ru']) {
       const t = Z.makeTask(id, s), A2 = Array.isArray(t.a) ? t.a : [t.a];
       const bad = !t.q || A2.some(x => x == null || /NaN|undefined|Infinity/.test(String(x))) || /undefined|NaN/.test(t.q + t.h + (t.s || []).join(' '));
       ok(!bad, `${lang} ${id} seed ${s}: ${JSON.stringify(t)}`);
+      ok(!/(^|[^\d.,])1x\b|[+−-] 0(?![,.\d])/.test(t.q + ' ' + (t.s || []).join(' ')), `${id} yöndəmsiz yazılış (1x, + 0): ${t.q} | ${(t.s || []).join(' | ')}`);
       if (t.o) ok(t.o.some(o => Z.check(o, t.a)) && new Set(t.o).size === t.o.length, `${id} variantlar: ${JSON.stringify(t)}`);
       ok(JSON.stringify(Z.makeTask(id, s)) === JSON.stringify(t), `${id} eyni seed eyni tapşırıq vermir`);
     }
