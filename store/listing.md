@@ -1,6 +1,6 @@
 # Google Play — mağaza məlumatları
 
-Tətbiq ID: `az.zekayolu.app` · Kateqoriya: **Təhsil (Education)** · Pulsuz · Reklam yoxdur
+Tətbiq ID: `az.mektebim.app` · Kateqoriya: **Təhsil (Education)** · Pulsuz · Reklam yoxdur
 Hədəf yaş qrupları: 6–8, 9–12, 13–15, 16–17 · Əlaqə: drnaghiyev@gmail.com
 Məxfilik siyasəti: https://github.com/drnaghiyev/zekayolu-releases/blob/main/PRIVACY.md
 
@@ -10,12 +10,12 @@ Qrafika: `icon-512.png`, `feature-1024x500.png`, `screen-1…8.png` (1080×1920)
 
 ## Azərbaycan dili (az-AZ, əsas dil)
 
-**Ad (30):** ZəkaYolu AI: Dərs və testlər
+**Ad (30):** Məktəbim AI: Dərs və testlər
 
 **Qısa təsvir (80):** 1–11-ci siniflər üçün dərslər, saysız tapşırıq, imtahan məşqi, səhvlər dəftəri
 
 **Tam təsvir:**
-ZəkaYolu AI məktəblilər üçün şəxsi dərs köməkçisidir. Riyaziyyat, Azərbaycan dili, ingilis dili, fizika və kimya üzrə 1–11-ci siniflərin mövzuları məktəb proqramının ardıcıllığı ilə düzülüb.
+Məktəbim AI məktəblilər üçün şəxsi dərs köməkçisidir. Riyaziyyat, Azərbaycan dili, ingilis dili, fizika və kimya üzrə 1–11-ci siniflərin mövzuları məktəb proqramının ardıcıllığı ilə düzülüb.
 
 📚 Dərs sinifdəki kimi keçir
 Hər dərs giriş, yeni mövzunun izahı, addım-addım nümunə, məşq və qiymətləndirmə mərhələlərindən ibarətdir. Sonda şagird 5 ballıq şkala ilə qiymət alır.
@@ -41,18 +41,18 @@ Son 7 günün fəaliyyəti, fənlər üzrə mənimsəmə, orta qiymət və diqq�
 🔒 Təhlükəsiz və reklamsız
 Reklam yoxdur, qeydiyyat tələb olunmur, heç bir şəxsi məlumat toplanmır. Bütün irəliləyiş yalnız telefonda saxlanılır.
 
-ZəkaYolu-dakı izahlar və tapşırıqlar tətbiqin öz məzmunudur. Rəsmi dərslikləri oxumaq üçün tətbiqdən e-derslik.edu.az portalına keçid var.
+Məktəbim AI-dakı izahlar və tapşırıqlar tətbiqin öz məzmunudur. Rəsmi dərslikləri oxumaq üçün tətbiqdən e-derslik.edu.az portalına keçid var.
 
 ---
 
 ## Русский (ru-RU)
 
-**Название:** ZəkaYolu AI: уроки и тесты
+**Название:** Məktəbim AI: уроки и тесты
 
 **Краткое описание:** Уроки для 1–11 классов, бесконечные задания, тесты и работа над ошибками
 
 **Полное описание:**
-ZəkaYolu AI — персональный помощник в учёбе для школьников. Темы по математике, азербайджанскому и английскому языкам, физике и химии для 1–11 классов расположены в порядке школьной программы.
+Məktəbim AI — персональный помощник в учёбе для школьников. Темы по математике, азербайджанскому и английскому языкам, физике и химии для 1–11 классов расположены в порядке школьной программы.
 
 📚 Урок как в классе: введение, объяснение новой темы, пошаговый пример, практика и оценивание с оценкой по 5-балльной шкале.
 ♾️ Бесконечные задания: каждый раз новые числа и слова. При ошибке — подсказка, затем правило и пошаговое решение.
@@ -68,12 +68,12 @@ ZəkaYolu AI — персональный помощник в учёбе для 
 
 ## English (en-US)
 
-**Title:** ZəkaYolu AI: Lessons & Tests
+**Title:** Məktəbim AI: Lessons & Tests
 
 **Short description:** Lessons for grades 1–11, endless practice, exam mode and a mistakes notebook.
 
 **Full description:**
-ZəkaYolu AI is a personal study companion for school students in Azerbaijan. Maths, Azerbaijani, English, physics and chemistry topics for grades 1–11 follow the school curriculum order.
+Məktəbim AI is a personal study companion for school students in Azerbaijan. Maths, Azerbaijani, English, physics and chemistry topics for grades 1–11 follow the school curriculum order.
 
 • Lessons like in class: introduction, new topic, step-by-step example, practice and a graded quiz
 • Endless exercises with hints, rules and worked solutions

@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — riyaziyyat tapşırıq generatorları.
+/* Məktəbim AI — riyaziyyat tapşırıq generatorları.
    Hər generator (R, p) qəbul edir və {q, a, o?, h, s} qaytarır:
    q – sual, a – düzgün cavab(lar), o – variantlar, h – ipucu, s – həll addımları. */
 (function (g) {

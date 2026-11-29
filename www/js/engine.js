@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — mühərrik: vəziyyət, irəliləyiş, mənimsəmə, gündəlik plan, təkrar */
+/* Məktəbim AI — mühərrik: vəziyyət, irəliləyiş, mənimsəmə, gündəlik plan, təkrar */
 (function (g) {
   'use strict';
   const ZY = g.ZY;

@@ -1,6 +1,6 @@
 {
-  "appId": "az.zekayolu.app",
-  "appName": "ZəkaYolu AI",
+  "appId": "az.mektebim.app",
+  "appName": "Məktəbim AI",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

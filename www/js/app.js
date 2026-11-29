@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — interfeys */
+/* Məktəbim AI — interfeys */
 (function (g) {
   'use strict';
   const ZY = g.ZY, E = ZY.E, t = ZY.t, L = (a, b) => ZY.L(a, b), esc = ZY.esc;
@@ -64,7 +64,7 @@
   function onboard() {
     const lg = `<div class="row">${btn('Azərbaycan', "ZY.A.lang('az')", S.lang === 'ru' ? 'g' : '')}${btn('Русский', "ZY.A.lang('ru')", S.lang === 'ru' ? '' : 'g')}</div>`;
     if (S.gr && S.pin && !V.unl) return `<section class="card hero ob">${lg}<h1>${t('hello')}, ${esc(S.name)}!</h1><p>${ZY.gradeName(S.gr)}</p><label>${t('enterPin')}<input id="pn" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter')ZY.A.unlock()"></label>${V.pe ? `<p><b>${t('pinWrong')}</b></p>` : ''}<p>${btn(t('login'), 'ZY.A.unlock()')}</p></section>`;
-    return `<section class="card hero ob">${lg}<div class="logo">Zəka<b>Yolu</b></div><h1>${t('welcome')}</h1><p>${t('welcomeNote')}</p>
+    return `<section class="card hero ob">${lg}<div class="logo">Məktəbim<b>AI</b></div><h1>${t('welcome')}</h1><p>${t('welcomeNote')}</p>
       <label>${t('name')}<input id="rn" class="in" value="${esc(S.name)}" autocomplete="off"></label>
       <label>${t('grade')}<select id="rg" class="in"><option value="">—</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => `<option value="${n}" ${S.gr === n ? 'selected' : ''}>${ZY.gradeName(n)}</option>`).join('')}</select></label>
       <label>${t('pinOpt')}<input id="rp" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
@@ -285,7 +285,7 @@
     const r = document.documentElement; S.theme ? r.setAttribute('data-theme', S.theme) : r.removeAttribute('data-theme'); r.lang = ZY.lang;
     if (!S.gr || (S.pin && !V.unl)) { $('nav').innerHTML = ''; $('main').innerHTML = onboard(); return; }
     const act = SUBTAB[V.tab] || V.tab, wide = g.matchMedia && g.matchMedia('(min-width: 900px)').matches;
-    $('nav').innerHTML = `<div class="brand">Zəka<b>Yolu</b></div>` + (wide ? NAVD : NAV).map(x => `<button class="${(wide ? V.tab === x[0] || (x[0] === 'book' && V.tab === 'lesson') || (x[0] === 'home' && V.tab === 'run') : act === x[0]) ? 'on' : ''}" onclick="ZY.A.tab('${x[0]}')" aria-label="${t(LBL[x[0]])}"><b>${x[1]}</b><span>${t(LBL[x[0]])}</span></button>`).join('');
+    $('nav').innerHTML = `<div class="brand">Məktəbim<b>AI</b></div>` + (wide ? NAVD : NAV).map(x => `<button class="${(wide ? V.tab === x[0] || (x[0] === 'book' && V.tab === 'lesson') || (x[0] === 'home' && V.tab === 'run') : act === x[0]) ? 'on' : ''}" onclick="ZY.A.tab('${x[0]}')" aria-label="${t(LBL[x[0]])}"><b>${x[1]}</b><span>${t(LBL[x[0]])}</span></button>`).join('');
     const views = { home, book, lesson: lessonV, run: runV, exam: examV, nb: nbV, more: moreV, pr: parentV, set: settingsV, wb: wbV, gm: gamesV, words: wordsV };
     $('main').innerHTML = (views[V.tab] || home)();
     if (V.tab !== lastTab) { g.scrollTo(0, 0); lastTab = V.tab; }
@@ -366,7 +366,7 @@
       const LN = CAP().LocalNotifications;
       if (LN) { try { await LN.requestPermissions(); await LN.schedule({ notifications: [{ id: 1002, title: t('remindTitle'), body: t('remindBody'), schedule: { at: new Date(Date.now() + 3000) } }] }); } catch (e) { } return; }
       banner(`<b>${t('remindTitle')}</b><span>${t('remindBody')}</span>${btn(t('start'), "ZY.A.runPlan();ZY.hideBanner()")}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
-      try { if ('Notification' in g && Notification.permission === 'default') Notification.requestPermission(); if ('Notification' in g && Notification.permission === 'granted') new Notification('ZəkaYolu AI', { body: t('remindBody') }); } catch (e) { }
+      try { if ('Notification' in g && Notification.permission === 'default') Notification.requestPermission(); if ('Notification' in g && Notification.permission === 'granted') new Notification('Məktəbim AI', { body: t('remindBody') }); } catch (e) { }
     }
   };
   function banner(html) { const b = $('rb'); b.innerHTML = html; b.hidden = false; }
@@ -381,7 +381,7 @@
   ZY.ver = () => (String(g.APP_VERSION || '').startsWith('__') ? 'dev' : g.APP_VERSION);
   ZY.relRepo = () => (String(g.RELEASE_REPO || '').startsWith('__') ? 'drnaghiyev/zekayolu-releases' : g.RELEASE_REPO);
   ZY.isPlay = () => g.DIST === 'play';
-  ZY.dlink = () => (ZY.isPlay() ? 'https://play.google.com/store/apps/details?id=az.zekayolu.app' : `https://github.com/${ZY.relRepo()}/releases/latest`);
+  ZY.dlink = () => (ZY.isPlay() ? 'https://play.google.com/store/apps/details?id=az.mektebim.app' : `https://github.com/${ZY.relRepo()}/releases/latest`);
   const vnum = v => String(v).replace(/^v/, '').split('.').map(x => parseInt(x, 10) || 0);
   const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   let lastChk = 0;

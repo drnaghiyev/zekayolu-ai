@@ -131,7 +131,7 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
-          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" --title "ZəkaYolu AI $TAG" --notes "$NOTES" \
+          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" --title "Məktəbim AI $TAG" --notes "$NOTES" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber --repo "$RELEASE_REPO"
 
       - name: Məxfilik siyasətini açıq repozitoriyada yenilə
@@ -152,7 +152,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
-          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "ZəkaYolu AI $TAG" --notes "$NOTES" \
+          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "Məktəbim AI $TAG" --notes "$NOTES" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber
 
       - name: Test APK (versiyasız yığım)

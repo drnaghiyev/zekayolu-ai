@@ -1,8 +1,8 @@
-# ZəkaYolu AI — Məxfilik siyasəti
+# Məktəbim AI — Məxfilik siyasəti
 
 Son yenilənmə: 29 noyabr 2026
 
-ZəkaYolu AI uşaqlar üçün təhsil tətbiqidir. Biz şagird haqqında heç bir məlumat toplamırıq.
+Məktəbim AI uşaqlar üçün təhsil tətbiqidir. Biz şagird haqqında heç bir məlumat toplamırıq.
 
 **Hansı məlumat saxlanılır.** Şagirdin adı, sinfi, istəyə görə PIN kodu (şifrələnmiş şəkildə), dərs irəliləyişi, səhvlər dəftəri, ayarlar.
 Bunların hamısı **yalnız telefonun daxili yaddaşında** saxlanılır.
@@ -24,9 +24,9 @@ Bunların hamısı **yalnız telefonun daxili yaddaşında** saxlanılır.
 
 ---
 
-# ZəkaYolu AI — Политика конфиденциальности
+# Məktəbim AI — Политика конфиденциальности
 
-ZəkaYolu AI — образовательное приложение для детей. Мы не собираем никаких данных об ученике.
+Məktəbim AI — образовательное приложение для детей. Мы не собираем никаких данных об ученике.
 Имя, класс, PIN-код (в зашифрованном виде), прогресс и настройки хранятся **только в памяти телефона** и никуда не отправляются.
 В приложении нет рекламы, аналитики и отслеживания. Интернет используется только для проверки новой версии, загрузки шрифтов
 и, по желанию пользователя, для открытия официального портала электронных учебников (e-derslik.edu.az).

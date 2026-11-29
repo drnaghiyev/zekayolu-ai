@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — nüvə: ad sahəsi, təsadüfi ədədlər, tərcümə, cavab yoxlaması */
+/* Məktəbim AI — nüvə: ad sahəsi, təsadüfi ədədlər, tərcümə, cavab yoxlaması */
 (function (g) {
   'use strict';
   const ZY = g.ZY = g.ZY || {};
@@ -86,7 +86,7 @@
     knowledge: ['Bilik xəritəsi', 'Карта знаний'], assessing: ['qiymətləndirilir', 'оценивается'],
     subjects: ['Fənlər', 'Предметы'], lessons: ['dərs', 'уроков'], unit: ['Bölmə', 'Раздел'],
     official: ['Rəsmi elektron dərslik', 'Официальный электронный учебник'],
-    officialNote: ['Dərsliyin özünü Elm və Təhsil Nazirliyinin portalında oxu. ZəkaYolu eyni mövzuları öz izahları və saysız tapşırıqlarla öyrədir.', 'Сам учебник читай на портале Министерства науки и образования. ZəkaYolu обучает тем же темам своими объяснениями и бесконечными заданиями.'],
+    officialNote: ['Dərsliyin özünü Elm və Təhsil Nazirliyinin portalında oxu. Məktəbim AI eyni mövzuları öz izahları və saysız tapşırıqlarla öyrədir.', 'Сам учебник читай на портале Министерства науки и образования. Məktəbim AI обучает тем же темам своими объяснениями и бесконечными заданиями.'],
     openPortal: ['e-derslik.edu.az-ı aç', 'Открыть e-derslik.edu.az'],
     stIntro: ['Giriş', 'Введение'], stTheory: ['Yeni mövzu', 'Новая тема'], stExample: ['Nümunə', 'Пример'], stPractice: ['Məşq', 'Практика'], stTest: ['Qiymətləndirmə', 'Оценивание'], stEnd: ['Yekun', 'Итог'],
     introQ: ['Bu dərsdə nə öyrənəcəyik?', 'Что мы узнаем на этом уроке?'], warm: ['Fikirləş: bu tapşırığı indi həll edə bilərsənmi?', 'Подумай: сможешь ли ты решить это задание сейчас?'],
@@ -124,9 +124,9 @@
     copy: ['Kopyala', 'Скопировать'], restore: ['Bərpa et', 'Восстановить'], copied: ['Kopyalandı', 'Скопировано'], restored: ['Bərpa olundu', 'Восстановлено'], badBackup: ['Mətn tanınmadı', 'Текст не распознан'],
     reset: ['Bütün irəliləyişi sıfırla', 'Сбросить весь прогресс'], sure: ['Əminsən? Yenə bas', 'Уверен(а)? Нажми ещё раз'],
     share: ['Tətbiqi paylaş', 'Поделиться приложением'], shareNote: ['Yükləmə linki:', 'Ссылка для скачивания:'],
-    about: ['Tətbiq haqqında', 'О приложении'], aboutText: ['ZəkaYolu AI 1–11-ci siniflər üçün fərdi təhsil köməkçisidir. Dərslər milli kurikulumun mövzu ardıcıllığı ilə qurulub; izahlar və tapşırıqlar ZəkaYolu-nun öz məzmunudur. Real AI hələ qoşulmayıb. Bütün məlumat yalnız bu cihazda saxlanır.', 'ZəkaYolu AI — персональный помощник в учёбе для 1–11 классов. Уроки построены в порядке тем национального куррикулума; объяснения и задания — собственный материал ZəkaYolu. Настоящий ИИ пока не подключён. Все данные хранятся только на этом устройстве.'],
+    about: ['Tətbiq haqqında', 'О приложении'], aboutText: ['Məktəbim AI 1–11-ci siniflər üçün fərdi təhsil köməkçisidir. Dərslər milli kurikulumun mövzu ardıcıllığı ilə qurulub; izahlar və tapşırıqlar Məktəbim AI-ın öz məzmunudur. Real AI hələ qoşulmayıb. Bütün məlumat yalnız bu cihazda saxlanır.', 'Məktəbim AI — персональный помощник в учёбе для 1–11 классов. Уроки построены в порядке тем национального куррикулума; объяснения и задания — собственный материал Məktəbim AI. Настоящий ИИ пока не подключён. Все данные хранятся только на этом устройстве.'],
     version: ['Versiya', 'Версия'],
-    welcome: ['ZəkaYolu AI-yə xoş gəldin', 'Добро пожаловать в ZəkaYolu AI'], welcomeNote: ['Ad və sinfini yaz. Dərslər sinfinə uyğun açılacaq.', 'Укажи имя и класс. Уроки откроются для твоего класса.'],
+    welcome: ['Məktəbim AI-yə xoş gəldin', 'Добро пожаловать в Məktəbim AI'], welcomeNote: ['Ad və sinfini yaz. Dərslər sinfinə uyğun açılacaq.', 'Укажи имя и класс. Уроки откроются для твоего класса.'],
     pinOpt: ['PIN (istəyə görə, 4 rəqəm)', 'PIN (по желанию, 4 цифры)'], localOnly: ['Məlumat yalnız bu cihazda saxlanır, serverə göndərilmir.', 'Данные хранятся только на этом устройстве и не отправляются на сервер.'],
     regErr: ['Adını yaz, sinfini seç; PIN yazırsansa, 4 rəqəm olsun.', 'Введи имя, выбери класс; PIN — 4 цифры.'], enterPin: ['PIN kodunu daxil et', 'Введи PIN-код'], pinWrong: ['PIN yanlışdır', 'Неверный PIN'], login: ['Daxil ol', 'Войти'], hello: ['Salam', 'Привет'],
     gradeN: ['-ci sinif', ' класс'],

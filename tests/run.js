@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — avtomatik testlər: node tests/run.js */
+/* Məktəbim AI — avtomatik testlər: node tests/run.js */
 const path = require('path');
 for (const f of ['core', 'gen-math', 'gen-sci', 'gen-lang', 'curriculum']) require(path.join(__dirname, '../www/js', f + '.js'));
 const Z = globalThis.ZY; let fails = 0, n = 0;

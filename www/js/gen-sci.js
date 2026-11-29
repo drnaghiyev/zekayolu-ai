@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — fizika və kimya tapşırıq generatorları */
+/* Məktəbim AI — fizika və kimya tapşırıq generatorları */
 (function (g) {
   'use strict';
   const ZY = g.ZY, L = (a, b) => ZY.L(a, b), f = ZY.m.fmt, dn = ZY.m.dn;

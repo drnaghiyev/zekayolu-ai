@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — dizayn.
+/* Məktəbim AI — dizayn.
    VOICE: mehriban, səliqəli məktəb dəftəri; IDEA: dərslik + şagird gündəliyi;
    COLOUR: bənövşəyi-mavi əsas, günəş sarısı vurğu, yaşıl uğur; TYPE: Manrope + Nunito. */
 :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));color-scheme:light dark;--bg:#f2f4ff;--card:#fff;--ink:#141838;--mut:#5b6290;--pri:#5b5ce6;--pri2:#2f9bff;--sun:#ffb84d;--mint:#0fb58d;--cor:#f0556a;--line:#e2e6fa;--soft:#f7f8ff;

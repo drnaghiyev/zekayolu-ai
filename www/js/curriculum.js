@@ -1,6 +1,6 @@
-/* ZəkaYolu AI — kurikulum: siniflər → fənlər → bölmələr → dərslər.
+/* Məktəbim AI — kurikulum: siniflər → fənlər → bölmələr → dərslər.
    Mövzu ardıcıllığı ümumtəhsil məktəblərinin proqramına uyğun qurulub.
-   İzahlar ZəkaYolu-nun öz mətnləridir (dərslik mətni köçürülməyib).
+   İzahlar Məktəbim AI-ın öz mətnləridir (dərslik mətni köçürülməyib).
    Dərs sətri: [başlıq_az, başlıq_ru, generator, parametrlər] */
 (function (g) {
   'use strict';

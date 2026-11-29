@@ -1,4 +1,4 @@
-# ZəkaYolu AI (Android tətbiqi)
+# Məktəbim AI (Android tətbiqi)
 
 1–11-ci siniflər üçün fərdi təhsil tətbiqi: riyaziyyat, Azərbaycan dili, ingilis dili, fizika (6–11) və kimya (7–11).
 Tətbiq `www/` qovluğundadır. GitHub Actions onu Android APK-ya çevirir.
@@ -7,7 +7,7 @@ Tətbiq `www/` qovluğundadır. GitHub Actions onu Android APK-ya çevirir.
 ## Nə var (v2.0)
 
 - **Dərslik**: hər sinif və fənn üçün bölmə və dərslər (242 dərs), mövzular məktəb proqramının ardıcıllığı ilə.
-  İzahlar ZəkaYolu-nun öz mətnləridir. Dərsliyin özü üçün tətbiqdən rəsmi portala, [e-derslik.edu.az](https://e-derslik.edu.az)-a keçid var.
+  İzahlar Məktəbim AI-ın öz mətnləridir. Dərsliyin özü üçün tətbiqdən rəsmi portala, [e-derslik.edu.az](https://e-derslik.edu.az)-a keçid var.
   Dərslik mətnləri və şəkilləri müəllif hüququ ilə qorunur, ona görə tətbiqə köçürülməyib.
 - **Dərs sinifdəki kimi keçir**: giriş → yeni mövzu (qayda) → addım-addım nümunə → məşq (ipucu, həll, oxşar tapşırıq) → qiymətləndirmə (5 ballıq qiymət) → yekun.
 - **Saysız tapşırıq**: 135 generator hər dəfə yeni ədədlərlə və yeni sözlərlə tapşırıq yaradır. Azərbaycan dili tapşırıqları ahəng qanunu ilə qurulur.
@@ -68,6 +68,12 @@ Secret-lər: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` (zekayolu), `KE
    Və ya tag göndər: `git tag v2.0.1 && git push origin v2.0.1`.
 3. GitHub testləri işlədir, APK yığır və onu `zekayolu-releases`-ə yükləyir.
 4. Telefonda tətbiq açılanda (və hər 6 saatdan bir) yeni versiya yoxlanılır və **Yenilə** düyməsi çıxır.
+
+## Ad dəyişikliyi (v2.1)
+
+Play-də başqa tərtibatçının "Zeka Yolu" adlı oyunu olduğu üçün tətbiq **Məktəbim AI** adlandırıldı, paket ID-si `az.mektebim.app` oldu.
+Köhnə `az.zekayolu.app` (v1.x–v2.0) telefonda ayrıca tətbiq kimi qalır. İrəliləyişi köçürmək üçün köhnə tətbiqdə **Ayarlar → Ehtiyat nüsxə → Kopyala**,
+yenisində **Bərpa et** istifadə et, sonra köhnəni sil. Repozitoriya adları (`zekayolu-ai`, `zekayolu-releases`) dəyişməyib.
 
 ## Məhdudiyyətlər
 

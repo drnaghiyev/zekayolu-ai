@@ -1,4 +1,4 @@
-/* ZəkaYolu AI — Azərbaycan dili və ingilis dili tapşırıq generatorları */
+/* Məktəbim AI — Azərbaycan dili və ingilis dili tapşırıq generatorları */
 (function (g) {
   'use strict';
   const ZY = g.ZY, L = (a, b) => ZY.L(a, b);
