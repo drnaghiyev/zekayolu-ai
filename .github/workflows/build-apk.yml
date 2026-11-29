@@ -26,17 +26,27 @@ jobs:
       - name: Açarların olduğunu yoxla
         env:
           KS: ${{ secrets.KEYSTORE_BASE64 }}
+          RT: ${{ secrets.RELEASES_TOKEN }}
         run: |
           if [ -z "$KS" ]; then
             echo "::error::KEYSTORE_BASE64 secret yoxdur. README-dəki 3-cü addıma bax."
             exit 1
           fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ -z "$RT" ]; then
+            echo "::error::RELEASES_TOKEN secret yoxdur. README-dəki 'Gizli kod, açıq yeniləmə' bölməsinə bax."
+            exit 1
+          fi
+
+      - name: Testlər
+        run: node tests/run.js
 
       - name: Versiyanı təyin et
         run: |
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; else TAG="v0.0.0-test"; fi
+          RR="${{ vars.RELEASE_REPO }}"; [ -z "$RR" ] && RR="${GITHUB_REPOSITORY_OWNER}/zekayolu-releases"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
-          sed -i "s/__APP_VERSION__/${TAG#v}/; s#__GITHUB_REPO__#${GITHUB_REPOSITORY}#" www/index.html
+          echo "RELEASE_REPO=$RR" >> "$GITHUB_ENV"
+          sed -i "s/__APP_VERSION__/${TAG#v}/; s#__RELEASE_REPO__#${RR}#" www/index.html
 
       - run: npm install
 
@@ -73,14 +83,28 @@ jobs:
           "$BT/apksigner" verify zekayolu-ai.apk
           rm release.keystore
 
-      - name: Release yarat
+      # Kod gizli repozitoriyada qalır; APK açıq "releases" repozitoriyasına yüklənir,
+      # tətbiq yenilikləri oradan yoxlayır və endirir.
+      - name: Release yarat (açıq releases repozitoriyasında)
         if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" \
+            --title "ZəkaYolu AI $TAG" \
+            --notes "$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')" \
+            || gh release upload "$TAG" zekayolu-ai.apk --clobber --repo "$RELEASE_REPO"
+
+      # Köhnə versiyalar (v1.x) yeniliyi bu repozitoriyada axtarır. Repo hələ açıq olanda
+      # buraxılan versiya onlara da çatsın deyə APK burada da saxlanılır.
+      - name: Release (mənbə repozitoriyasında, köhnə versiyalar üçün)
+        if: github.ref_type == 'tag'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" zekayolu-ai.apk \
-            --title "ZəkaYolu AI $TAG" \
-            --notes "$(git log -1 --pretty=%B)" \
+          gh release create "$TAG" zekayolu-ai.apk --title "ZəkaYolu AI $TAG" \
+            --notes "$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')" \
             || gh release upload "$TAG" zekayolu-ai.apk --clobber
 
       - name: Test build (tag olmadıqda)
