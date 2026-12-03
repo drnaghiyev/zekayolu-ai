@@ -356,6 +356,7 @@
     profAdd() { E.addProfile(); S = ZY.S; V.unl = true; V.tab = 'home'; LS = RS = EX = null; W.list = null; render(); },
     repCopy() { copy(E.report(), 'rpm'); },
     repWa() { openUrl('https://wa.me/?text=' + encodeURIComponent(E.report())); },
+    otaApply() { E.save(); if (ZY.otaId && UPD()) UPD().set({ id: ZY.otaId }).catch(() => { }); },
     exGo(i) { if (i >= 0 && i < EX.q.length) { EX.i = i; render(); focusAns(); } },
     exPick(i) { EX.q[EX.i].ans = EX.q[EX.i].task.o[i]; if (EX.i < EX.q.length - 1) EX.i++; render(); },
     exType(v) { EX.q[EX.i].ans = v; },
@@ -412,18 +413,38 @@
   ZY.dlink = () => (ZY.isPlay() ? 'https://play.google.com/store/apps/details?id=az.mektebim.app' : `https://github.com/${ZY.relRepo()}/releases/latest`);
   const vnum = v => String(v).replace(/^v/, '').split('.').map(x => parseInt(x, 10) || 0);
   const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
-  let lastChk = 0;
+  let lastChk = 0, otaBusy = false;
+  const UPD = () => CAP().CapacitorUpdater, APPI = () => CAP().App;
+  /* Tətbiqin Android hissəsinin versiyası (APK-nın versionName-i) */
+  async function nativeVer() { try { const a = APPI(); if (a) return (await a.getInfo()).version; } catch (e) { } return ''; }
+  /* Avtomatik yeniləmə:
+     1) Yalnız veb hissə dəyişibsə (dərslər, tapşırıqlar, ekranlar) — www.zip arxa planda endirilir və
+        tətbiq arxa plana keçəndə və ya növbəti açılışda öz-özünə tətbiq olunur. Heç nə basmaq lazım deyil.
+     2) Android hissəsi dəyişibsə (release qeydində "native: X" APK versiyasından yenidir) — APK təklif olunur. */
   async function chkUpd() {
     // Google Play versiyasında yeniləməni Play özü edir (Play qaydası: tətbiq özünü başqa yolla yeniləyə bilməz)
-    if (ZY.isPlay() || ZY.ver() === 'dev' || Date.now() - lastChk < 18e5) return; lastChk = Date.now();
+    if (ZY.isPlay() || ZY.ver() === 'dev' || otaBusy || Date.now() - lastChk < 18e5) return; lastChk = Date.now();
     try {
       const r = await fetch(`https://api.github.com/repos/${ZY.relRepo()}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) return;
       const j = await r.json(); if (!newer(j.tag_name, ZY.ver())) return;
-      const a = (j.assets || []).find(x => /\.apk$/i.test(x.name)), url = a ? a.browser_download_url : j.html_url, note = String(j.body || '').split('\n')[0].slice(0, 140);
-      ZY.updUrl = url;
-      banner(`<b>${t('newVer')}: ${esc(j.tag_name)}</b><span>${esc(note)}</span>${btn(t('update'), 'ZY.A.url(ZY.updUrl)')}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
-    } catch (e) { }
+      const body = String(j.body || ''), note = body.split('\n')[0].slice(0, 140);
+      const apk = (j.assets || []).find(x => /\.apk$/i.test(x.name)), zip = (j.assets || []).find(x => x.name === 'www.zip');
+      const needNative = (body.match(/native:\s*v?([\d.]+)/) || [])[1] || j.tag_name, nv = await nativeVer();
+      if (UPD() && zip && nv && !newer(needNative, nv)) {
+        otaBusy = true;
+        const b = await UPD().download({ url: zip.browser_download_url, version: j.tag_name.replace(/^v/, '') });
+        await UPD().next({ id: b.id });
+        ZY.otaId = b.id;
+        banner(`<b>✅ ${t('otaReady')} ${esc(j.tag_name)}</b><span>${esc(note)}</span>${btn(t('otaNow'), 'ZY.A.otaApply()')}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
+        return;
+      }
+      ZY.updUrl = apk ? apk.browser_download_url : j.html_url;
+      banner(`<b>${t('newVer')}: ${esc(j.tag_name)}</b><span>${esc(note)}</span><span class="sm">${t('apkHow')}</span>${btn(t('update'), 'ZY.A.url(ZY.updUrl)')}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
+    } catch (e) { otaBusy = false; }
   }
+  /* Endirilmiş yeniləməni tətbiq arxa plana keçəndə səssizcə tətbiq et */
+  try { if (APPI()) APPI().addListener('appStateChange', st => { if (!st.isActive && ZY.otaId && UPD()) UPD().set({ id: ZY.otaId }).catch(() => { }); }); } catch (e) { }
+  try { if (UPD()) UPD().notifyAppReady(); } catch (e) { }
   setTimeout(chkUpd, 3000); setInterval(chkUpd, 6 * 36e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) chkUpd(); });
   g.addEventListener('resize', (() => { let w = g.innerWidth >= 900; return () => { const n = g.innerWidth >= 900; if (n !== w) { w = n; render(); } }; })());
 

@@ -91,7 +91,12 @@ jobs:
         run: |
           KS_PASS=$(printf %s "$KS_PASS" | tr -d '[:space:]'); KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]'); export KS_PASS KEY_PASS
           sed -i "s/__DIST__/github/" www/index.html
+          # Avtomatik yeniləmə paketi (yalnız veb hissə)
+          (cd www && zip -qr ../www.zip . -x '.*')
           npx cap sync android
+          # GitHub versiyası köhnə paket ID-ni saxlayır ki, yeniləmə köhnə tətbiqin üzərinə yazılsın
+          sed -i 's/applicationId "az.mektebim.app"/applicationId "az.zekayolu.app"/; s/applicationId = "az.mektebim.app"/applicationId = "az.zekayolu.app"/' android/app/build.gradle
+          grep -q 'applicationId.*az.zekayolu.app' android/app/build.gradle
           (cd android && ./gradlew assembleRelease)
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
@@ -110,6 +115,8 @@ jobs:
           sed -i "s/window.DIST='github'/window.DIST='play'/" www/index.html
           grep -q "window.DIST='play'" www/index.html
           npx cap sync android
+          sed -i 's/applicationId "az.zekayolu.app"/applicationId "az.mektebim.app"/; s/applicationId = "az.zekayolu.app"/applicationId = "az.mektebim.app"/' android/app/build.gradle
+          grep -q 'applicationId.*az.mektebim.app' android/app/build.gradle
           (cd android && ./gradlew bundleRelease)
           cp android/app/build/outputs/bundle/release/app-release.aab zekayolu-ai.aab
           jarsigner -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
@@ -131,8 +138,9 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
-          gh release create "$TAG" zekayolu-ai.apk --repo "$RELEASE_REPO" --title "Məktəbim AI $TAG" --notes "$NOTES" \
-            || gh release upload "$TAG" zekayolu-ai.apk --clobber --repo "$RELEASE_REPO"
+          NOTES="$(printf '%s\n\nnative: %s' "$NOTES" "$(tr -d '[:space:]' < NATIVE_VERSION)")"
+          gh release create "$TAG" zekayolu-ai.apk www.zip --repo "$RELEASE_REPO" --title "Məktəbim AI $TAG" --notes "$NOTES" \
+            || gh release upload "$TAG" zekayolu-ai.apk www.zip --clobber --repo "$RELEASE_REPO"
 
       - name: Məxfilik siyasətini açıq repozitoriyada yenilə
         if: env.REL == '1'
@@ -152,8 +160,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
-          gh release create "$TAG" zekayolu-ai.apk --target "$GITHUB_SHA" --title "Məktəbim AI $TAG" --notes "$NOTES" \
-            || gh release upload "$TAG" zekayolu-ai.apk --clobber
+          NOTES="$(printf '%s\n\nnative: %s' "$NOTES" "$(tr -d '[:space:]' < NATIVE_VERSION)")"
+          gh release create "$TAG" zekayolu-ai.apk www.zip --target "$GITHUB_SHA" --title "Məktəbim AI $TAG" --notes "$NOTES" \
+            || gh release upload "$TAG" zekayolu-ai.apk www.zip --clobber
 
       - name: Test APK (versiyasız yığım)
         if: env.REL != '1'

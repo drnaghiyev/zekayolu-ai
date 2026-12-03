@@ -160,6 +160,8 @@
     reportT: ['Həftəlik hesabat', 'Недельный отчёт'], reportNote: ['Kopyala və ya birbaşa WhatsApp-da göndər.', 'Скопируй или отправь прямо в WhatsApp.'],
     profT: ['Şagirdlər', 'Ученики'], profAdd: ['Şagird əlavə et', 'Добавить ученика'], profNote: ['Bir telefonda qardaş-bacılar üçün ayrıca profillər. Hər birinin öz irəliləyişi və PIN-i olur.', 'Отдельные профили для братьев и сестёр на одном телефоне. У каждого свой прогресс и PIN.'],
     calT: ['Dərs ili', 'Учебный год'], calNote: ['Təxmini təqvim: dərs ili 15 sentyabrda başlayır, ~34 tədris həftəsi, payız tətili 16–20 noyabr. Dəqiq yer üçün dərslikdə «Sinifdə harada qaldıq?» seç.', 'Примерный календарь: год начинается 15 сентября, ~34 учебные недели, осенние каникулы 16–20 ноября. Для точности выбери в учебнике «Где мы сейчас в классе?».'],
+    otaReady: ['Yeniləmə yükləndi:', 'Обновление загружено:'], otaNow: ['İndi yenilə', 'Обновить сейчас'],
+    apkHow: ['Fayl yüklənəndən sonra bildirişdən onu açın və «Quraşdır» basın.', 'После загрузки откройте файл из уведомления и нажмите «Установить».'],
     min: ['dəq', 'мин']
   };
   ZY.t = k => { const v = D[k]; return v ? ZY.L(v[0], v[1]) : k; };

@@ -66,6 +66,15 @@ base64 -w0 zekayolu.keystore        # Mac-da: base64 -i zekayolu.keystore
 Secret-lər: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` (zekayolu), `KEY_PASSWORD`.
 **`zekayolu.keystore` faylının ehtiyat nüsxəsini saxla.** İtirsən, mövcud tətbiqi yeniləmək mümkün olmaz.
 
+## Avtomatik yeniləmə (GitHub versiyası)
+
+- Hər buraxılışda APK ilə yanaşı `www.zip` (tətbiqin veb hissəsi) yüklənir. Release qeydinin sonunda `native: X.Y.Z` sətri olur.
+- Tətbiq açılanda yeni versiyanı yoxlayır. Telefondakı APK versiyası `native` versiyasından köhnə deyilsə, `www.zip`
+  arxa planda endirilir (@capgo/capacitor-updater, öz serverimiz — statistika söndürülüb) və tətbiq arxa plana keçəndə özü yenilənir.
+- Android hissəsi dəyişəndə (yeni plaqin, Capacitor versiyası və s.) `NATIVE_VERSION` faylında versiyanı artır. Onda tətbiq APK quraşdırmağı təklif edir.
+- GitHub APK paket ID-si `az.zekayolu.app` (köhnə tətbiqin üzərinə yazılır), Google Play AAB isə `az.mektebim.app`.
+- Google Play versiyasında bu mexanizm söndürülüb — yeniləməni Play edir.
+
 ## Yeni versiya buraxmaq
 
 1. Dəyiş və commit et. **Commit mesajının ilk sətri şagirdə yenilik qeydi kimi görünür.**
@@ -77,7 +86,7 @@ Secret-lər: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` (zekayolu), `KE
 ## Ad dəyişikliyi (v2.1)
 
 Play-də başqa tərtibatçının "Zeka Yolu" adlı oyunu olduğu üçün tətbiq **Məktəbim AI** adlandırıldı, paket ID-si `az.mektebim.app` oldu.
-Köhnə `az.zekayolu.app` (v1.x–v2.0) telefonda ayrıca tətbiq kimi qalır. İrəliləyişi köçürmək üçün köhnə tətbiqdə **Ayarlar → Ehtiyat nüsxə → Kopyala**,
+v2.2.0-dan GitHub versiyası yenidən `az.zekayolu.app` ilə yığılır və köhnə tətbiqin üzərinə yazılır; `az.mektebim.app` yalnız Google Play üçündür. v2.1.0-ı GitHub-dan quran varsa, o ayrıca tətbiq kimi qalır. İrəliləyişi köçürmək üçün köhnə tətbiqdə **Ayarlar → Ehtiyat nüsxə → Kopyala**,
 yenisində **Bərpa et** istifadə et, sonra köhnəni sil. Repozitoriya adları (`zekayolu-ai`, `zekayolu-releases`) dəyişməyib.
 
 ## Məhdudiyyətlər
