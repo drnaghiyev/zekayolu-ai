@@ -12,7 +12,12 @@ Tətbiq `www/` qovluğundadır. GitHub Actions onu Android APK-ya çevirir.
 - **Dərs sinifdəki kimi keçir**: giriş → yeni mövzu (qayda) → addım-addım nümunə → məşq (ipucu, həll, oxşar tapşırıq) → qiymətləndirmə (5 ballıq qiymət) → yekun.
 - **Saysız tapşırıq**: 135 generator hər dəfə yeni ədədlərlə və yeni sözlərlə tapşırıq yaradır. Azərbaycan dili tapşırıqları ahəng qanunu ilə qurulur.
 - **Ağıllı cavab yoxlaması**: `10/12` = `5/6`, `0,5` = `0.5`, `x = 5` = `5`, `C₄H₁₀` = `C4H10`.
-- **Gündəlik plan**: təkrar vaxtı çatan səhvlər, hər fənn üzrə növbəti dərs, zəif mövzular.
+- **Məktəb təqviminə uyğunluq**: hər dərsin təxmini yarımili və həftəsi; "Sinifdə harada qaldıq?" ilə fənn üzrə dəqiq yer.
+  Plan və testlər yalnız sinifdə keçilmiş mövzulardan qurulur, keçilməmişlər "qabaqcadan öyrən" kimi qalır.
+- **Boşluq tapma**: mövzular arası öncül əlaqələr; şagird ilişəndə əvvəlki sinfin uyğun mövzusu təklif olunur. Başlanğıc testi əvvəlki siniflərin boşluqlarını tapır.
+- **KSQ / BSQ məşqi**: bölmə üzrə kiçik summativ (10 sual) və yarımil sonu böyük summativ (qaydaya uyğun siniflər və fənlər).
+- **Gündəlik plan**: təkrar vaxtı çatan səhvlər, boşluqlar, keçilmiş yeni dərslər, zəif mövzular.
+- **Həftəlik hesabat** valideyn üçün (kopyala / WhatsApp), **bir telefonda bir neçə şagird profili**, şriftlər tətbiqin içində (internetsiz də işləyir).
 - **Səhvlər dəftəri**: 1, 3, 7, 14, 30 günlük aralıqla təkrar.
 - **İmtahan rejimi**: vaxtla qarışıq test, fənlər üzrə təhlil, cavabların izahı.
 - **Valideyn paneli**: son 7 gün, fənlər üzrə mənimsəmə, orta qiymət, zəif mövzular.

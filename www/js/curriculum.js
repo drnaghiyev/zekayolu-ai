@@ -232,6 +232,15 @@
       }));
     });
   });
+  /* Hər dərsin təxmini tədris həftələri: fənnin sinif üzrə dərsləri 34 həftəyə bərabər paylanır.
+     1–16-cı həftələr 1-ci yarımil, 17–34 2-ci yarımil. */
+  const WK = {};
+  Object.keys(BOOK).forEach(s => Object.keys(BOOK[s]).forEach(gr => {
+    const ids = []; BOOK[s][gr].forEach(u => ids.push(...u.lessons));
+    ids.forEach((id, i) => { const a = Math.floor(i * 34 / ids.length) + 1, b = Math.max(a, Math.floor((i + 1) * 34 / ids.length)); WK[id] = [a, b]; });
+  }));
+  ZY.lessonWeeks = id => WK[id] || [1, 34];
+  ZY.lessonSem = id => (ZY.lessonWeeks(id)[0] <= 16 ? 1 : 2);
   ZY.lessonTitle = id => { const l = LES[id]; return l ? ZY.L(l.title[0], l.title[1]) : id; };
   ZY.subjName = s => ZY.L(SUBJ[s].az, SUBJ[s].ru);
   ZY.theory = id => { const t = TH[LES[id].gen]; return t ? ZY.L(t[0], t[1]) : ''; };

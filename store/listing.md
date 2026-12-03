@@ -26,11 +26,17 @@ Tapşırıqlar heç vaxt bitmir: hər dəfə yeni ədədlər və yeni sözlər g
 📓 Səhvlər dəftəri
 Səhv edilən tapşırıqlar 1, 3, 7, 14 və 30 gündən sonra təkrar gəlir. Beləcə bilik möhkəmlənir.
 
-📝 İmtahan rejimi
-Vaxtla qarışıq testlər keçirmək və nəticəni fənlər üzrə təhlil etmək olar. 9-cu və 11-ci siniflər üçün buraxılış imtahanına hazırlıq məşqi var.
+📅 Məktəblə eyni addımla
+Hər dərsin yarımili və həftəsi göstərilir. «Sinifdə harada qaldıq?» seçimi ilə plan və testlər yalnız sinifdə keçilmiş mövzulardan qurulur. Hələ keçilməyən mövzunu qabaqcadan da öyrənmək olar.
+
+🧩 Boşluqları tapır
+Başlanğıc testi əvvəlki siniflərdən unudulmuş mövzuları tapır. Şagird bir mövzuda ilişəndə tətbiq çətinliyin kökünü göstərir: məsələn, tənlik üçün mənfi ədədlər.
+
+📝 KSQ, BSQ və imtahan məşqi
+Hər bölmə üçün kiçik summativ, yarımil sonu üçün böyük summativ məşqi və vaxtla qarışıq imtahan. Nəticə fənlər üzrə təhlil olunur.
 
 👪 Valideyn paneli
-Son 7 günün fəaliyyəti, fənlər üzrə mənimsəmə, orta qiymət və diqqət tələb edən mövzular göstərilir.
+Son 7 günün fəaliyyəti, fənlər üzrə mənimsəmə, orta qiymət, zəif mövzular və WhatsApp-da göndərilə bilən həftəlik hesabat. Bir telefonda bir neçə şagird profili.
 
 Əlavə imkanlar:
 • Gündəlik dərs planı və xatırlatma

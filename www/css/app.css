@@ -1,3 +1,5 @@
+@font-face{font-family:Manrope;src:url(../fonts/manrope.woff) format("woff");font-weight:200 800;font-display:swap}
+@font-face{font-family:Nunito;src:url(../fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:swap}
 /* Məktəbim AI — dizayn.
    VOICE: mehriban, səliqəli məktəb dəftəri; IDEA: dərslik + şagird gündəliyi;
    COLOUR: bənövşəyi-mavi əsas, günəş sarısı vurğu, yaşıl uğur; TYPE: Manrope + Nunito. */
@@ -113,3 +115,9 @@ nav button b{display:block;font-size:20px;line-height:1.2}nav button.on{color:va
 .rb{position:fixed;left:12px;right:12px;bottom:calc(var(--sab) + 90px);z-index:20;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:22px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.3);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rb[hidden]{display:none}.rb b,.rb span{flex:1 1 100%}.rb .btn{background:var(--sun);color:#1b2040;box-shadow:none}.rb .btn.g{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.btn{transition:none}}
+/* Yarımil / boşluqlar */
+.les li.nc{opacity:.78;border-left-style:dashed}.les li small+small{margin-top:2px}
+.curb.ahead{border-style:dashed;opacity:.9}
+.fb.gap{border-color:color-mix(in srgb,var(--sc) 50%,var(--line));background:color-mix(in srgb,var(--sc) 10%,var(--card))}
+.unit .hrow h2{margin:6px 0}
+textarea#rp{font:500 14px/1.5 Manrope,system-ui,sans-serif}

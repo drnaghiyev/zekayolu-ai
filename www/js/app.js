@@ -36,6 +36,7 @@
     if (learn && ts.hint && !ts.solved) h += `<div class="fb hint"><b>${t('hint')}.</b> ${T.h}</div>`;
     if (learn && ts.sol || fin) h += `<div class="sol"><b>${t('solution')}</b><ol>${(T.s || []).map(x => `<li>${x}</li>`).join('')}</ol><p>${t('answer')}: <b>${esc(ZY.showAns(T.a))}</b></p></div>`;
     if (learn && !ts.solved) h += `<div class="row">${ts.hint ? '' : btn(t('hint'), `ZY.A.hint('${ctx}')`, 'g sm')}${ts.sol ? '' : btn(t('showSol'), `ZY.A.sol('${ctx}')`, 'g sm')}${btn(t('easier'), `ZY.A.other('${ctx}')`, 'g sm')}</div>`;
+    if (learn && ts.w >= 2 && !ts.solved) { const rs = E.roots(T.id); if (rs.length) h += `<div class="fb gap"><b>🧩 ${t('rootT')}</b><p class="sm">${t('rootNote')}</p><div class="row">${rs.map(id => btn(`${ZY.lessonTitle(id)} · ${ZY.gradeName(ZY.LESSONS[id].gr)}`, `ZY.A.prac('${id}')`, 'g sm')).join('')}</div></div>`; }
     if (ts.w >= 4 && !ts.solved) h += `<p class="mut">${t('breakT')}</p>`;
     return h + '</div>';
   }
@@ -56,33 +57,40 @@
     }
     ts.w++;
     if (ts.w === 1) { E.nbAdd(T.id, T.seed, v); ts.hint = true; ts.fb = { ok: 0, m: `${t('wrong')} ${t('tryAgain')}` }; }
-    else { ts.fb = { ok: 0, m: `${t('wrong')} ${ts.w >= 2 && !ts.sol ? t('showSol') + '?' : ''}` }; if (ts.w >= 3) ts.sol = true; }
+    else { ts.fb = { ok: 0, m: `${t('wrong')} ${ts.w >= 2 && !ts.sol ? t('showSol') + '?' : ''}` }; if (ts.w >= 3) ts.sol = true; if (ts.w === 2) E.roots(T.id).forEach(E.addGap); }
     return false;
   }
 
   /* ---------- Giriş / qeydiyyat ---------- */
   function onboard() {
     const lg = `<div class="row">${btn('Azərbaycan', "ZY.A.lang('az')", S.lang === 'ru' ? 'g' : '')}${btn('Русский', "ZY.A.lang('ru')", S.lang === 'ru' ? '' : 'g')}</div>`;
-    if (S.gr && S.pin && !V.unl) return `<section class="card hero ob">${lg}<h1>${t('hello')}, ${esc(S.name)}!</h1><p>${ZY.gradeName(S.gr)}</p><label>${t('enterPin')}<input id="pn" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter')ZY.A.unlock()"></label>${V.pe ? `<p><b>${t('pinWrong')}</b></p>` : ''}<p>${btn(t('login'), 'ZY.A.unlock()')}</p></section>`;
+    if (S.gr && S.pin && !V.unl) return `<section class="card hero ob">${lg}<h1>${t('hello')}, ${esc(S.name)}!</h1><p>${ZY.gradeName(S.gr)}</p><label>${t('enterPin')}<input id="pn" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" onkeydown="if(event.key==='Enter')ZY.A.unlock()"></label>${V.pe ? `<p><b>${t('pinWrong')}</b></p>` : ''}<p>${btn(t('login'), 'ZY.A.unlock()')}</p>${profRow()}</section>`;
     return `<section class="card hero ob">${lg}<div class="logo">Məktəbim<b>AI</b></div><h1>${t('welcome')}</h1><p>${t('welcomeNote')}</p>
       <label>${t('name')}<input id="rn" class="in" value="${esc(S.name)}" autocomplete="off"></label>
       <label>${t('grade')}<select id="rg" class="in"><option value="">—</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => `<option value="${n}" ${S.gr === n ? 'selected' : ''}>${ZY.gradeName(n)}</option>`).join('')}</select></label>
       <label>${t('pinOpt')}<input id="rp" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-      ${V.er ? `<p><b>${V.er}</b></p>` : ''}<p>${btn(t('start'), 'ZY.A.reg()')}</p><p class="mut sm">${t('localOnly')}</p></section>`;
+      ${V.er ? `<p><b>${V.er}</b></p>` : ''}<p>${btn(t('start'), 'ZY.A.reg()')}</p><p class="mut sm">${t('localOnly')}</p>${profRow()}</section>`;
   }
+  /* başqa profillərə keçid düymələri */
+  function profRow() { const ps = E.profiles().filter(p => !p.cur && p.gr); return ps.length ? `<p class="sm">${t('otherProf')}</p><div class="row">${ps.map(p => btn(`👤 ${esc(p.name)}`, `ZY.A.profSwitch('${p.id}')`, 'g sm')).join('')}</div>` : ''; }
+  const calText = () => { const b = E.breakName(), w = E.schoolWeek(); return b ? b : w === 0 ? t('beforeYear') : w > E.WEEKS ? t('yearOver') : `${E.semester() === 1 ? t('sem1') : t('sem2')} · ${t('weekW')} ${w}`; };
+  const weeksText = id => { const [a, b] = ZY.lessonWeeks(id); return `${ZY.lessonSem(id) === 1 ? t('sem1') : t('sem2')} · ${t('weekW')} ${a === b ? a : a + '–' + b}`; };
 
   /* ---------- Ana səhifə ---------- */
   function home() {
     const p = E.plan(), done = p.items.filter(x => x.done).length, hr = +new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Baku', hour: '2-digit', hour12: false });
     const greet = hr < 12 ? t('gm') : hr < 18 ? t('ga') : t('ge'), due = E.nbDue().length, subs = E.subjects(S.gr);
-    const kind = k => ({ rev: t('review'), new: t('newT'), weak: t('weak'), mix: t('review') }[k]);
+    const kind = k => ({ rev: t('review'), new: t('newT'), weak: t('weak'), mix: t('review'), gap: t('gapT') }[k]);
     let h = `<section class="card hero"><div class="hrow"><div><h1>${greet}, ${esc(S.name || t('friend'))}!</h1>
-      <div class="chips">${chip(ZY.gradeName(S.gr))}${chip(`${t('level')} ${E.level()}`)}${chip(`${S.xp} XP`)}${S.streak.n ? chip(`🔥 ${S.streak.n} ${t('streak')}`) : ''}</div></div>
+      <div class="chips">${chip(ZY.gradeName(S.gr))}${chip(`${t('level')} ${E.level()}`)}${chip(`${S.xp} XP`)}${S.streak.n ? chip(`🔥 ${S.streak.n} ${t('streak')}`) : ''}${chip('📅 ' + calText())}</div></div>
       <div class="ring" style="--p:${Math.round(done / p.items.length * 100)}"><b>${done}/${p.items.length}</b><small>${t('todayPlan')}</small></div></div>
       <ul class="plan">${p.items.map(x => `<li class="${x.done ? 'dn' : ''}" data-s="${ZY.LESSONS[x.id].s}"><span>${x.done ? '✓' : '○'}</span><b>${ZY.subjName(ZY.LESSONS[x.id].s)}</b> · ${ZY.lessonTitle(x.id)} <em>${kind(x.k)}</em></li>`).join('')}</ul>
       ${done === p.items.length ? `<p class="big">${t('planDone')}</p>` : btn(RS && RS.kind === 'plan' ? t('cont') : t('start'), "ZY.A.runPlan()")}</section>`;
     if (due) h += `<section class="card warn"><h2>${t('review')}</h2><p>${due} ${t('reviewDue')}.</p>${btn(t('openNb'), "ZY.A.tab('nb')", 'g')}</section>`;
-    h += `<section class="card"><h2>${t('curLesson')}</h2><div class="cur">${subs.map(s => { const id = E.nextLesson(s, S.gr); return id ? `<button class="curb" onclick="ZY.A.lesson('${id}')">${subjChip(s)}<b>${ZY.lessonTitle(id)}</b><small>${t('unit')}: ${L(...ZY.BOOK[s][S.gr][ZY.LESSONS[id].u].title)}</small></button>` : `<div class="curb done">${subjChip(s)}<b>✓ ${t('done')}</b></div>`; }).join('')}</div></section>`;
+    if (!S.diag && S.gr > 1) h += `<section class="card warn"><h2>🧭 ${t('diagT')}</h2><p>${t('diagNote')}</p>${btn(t('diagStart'), 'ZY.A.diag()')}</section>`;
+    if (S.gaps.length) h += `<section class="card"><h2>🧩 ${t('gapsT')}</h2><p class="mut sm">${t('gapsNote')}</p><ul class="plain">${S.gaps.slice(0, 6).map(id => `<li>${subjChip(ZY.LESSONS[id].s)} ${ZY.lessonTitle(id)} · ${ZY.gradeName(ZY.LESSONS[id].gr)} ${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</li>`).join('')}</ul></section>`;
+    { const w = E.schoolWeek(), bs = E.bsqSubjects(S.gr); if (bs.length && ((w >= E.SEM1 - 2 && w <= E.SEM1) || w >= E.WEEKS - 3) && w <= E.WEEKS) h += `<section class="card warn"><h2>📝 ${t('bsqSoon')}</h2><p>${t('bsqNote')}</p><div class="row">${bs.map(s => btn(`${ZY.SUBJ[s].ic} ${ZY.subjName(s)}`, `ZY.A.bsq('${s}')`, 'g sm')).join('')}</div></section>`; }
+    h += `<section class="card"><h2>${t('curLesson')}</h2><p class="mut sm">${t('curNote')}</p><div class="cur">${subs.map(s => { const id = E.nextLesson(s, S.gr), ah = id ? null : E.aheadLesson(s, S.gr); return id ? `<button class="curb" onclick="ZY.A.lesson('${id}')">${subjChip(s)}<b>${ZY.lessonTitle(id)}</b><small>${t('unit')}: ${L(...ZY.BOOK[s][S.gr][ZY.LESSONS[id].u].title)}</small></button>` : ah ? `<button class="curb ahead" onclick="ZY.A.lesson('${ah}')">${subjChip(s)}<b>${ZY.lessonTitle(ah)}</b><small>⏩ ${t('aheadT')}</small></button>` : `<div class="curb done">${subjChip(s)}<b>✓ ${t('done')}</b></div>`; }).join('')}</div></section>`;
     h += `<section class="card"><h2>${t('knowledge')}</h2>${subs.map(s => { const m = E.subjMastery(s, S.gr), ls = ZY.gradeLessons(S.gr, s), d = ls.filter(id => E.lessonState(id).st === 2).length; return `<div class="km"><div class="kmh">${subjChip(s)}<span>${d}/${ls.length} ${t('lessons')}${m === null ? ` · <i class="mut">${t('assessing')}</i>` : ` · <b>${m}%</b>`}</span></div>${bar(d / ls.length * 100)}</div>`; }).join('')}</section>`;
     h += achHTML();
     return h;
@@ -96,11 +104,12 @@
     let h = `<section class="card"><div class="hrow"><h1>${t('book')}</h1><select class="in sel" onchange="ZY.A.bookG(this.value)">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => `<option value="${n}" ${gr === n ? 'selected' : ''}>${ZY.gradeName(n)}</option>`).join('')}</select></div>
       <div class="tabs">${subs.map(x => `<button class="tab ${x === s ? 'on' : ''}" onclick="ZY.A.bookS('${x}')">${ZY.SUBJ[x].ic} ${ZY.subjName(x)}</button>`).join('')}</div>
       <input class="in" type="search" placeholder="🔍 ${t('search')}" value="${esc(V.q)}" oninput="ZY.A.search(this.value)"></section>`;
-    let any = false;
+    let any = false; const own = gr === S.gr, all = ZY.gradeLessons(gr, s);
+    if (own) h += `<section class="card"><h2>📍 ${t('whereT')}</h2><p class="mut sm">${t('whereNote')}</p><select class="in" onchange="ZY.A.setCov('${s}',this.value)"><option value="">${t('whereAuto')} (${calText()})</option>${all.map((id, i) => `<option value="${id}" ${S.cov[s + gr] === id ? 'selected' : ''}>${i + 1}. ${esc(ZY.lessonTitle(id))}</option>`).join('')}</select></section>`;
     (ZY.BOOK[s][gr] || []).forEach((u, ui) => {
       const ls = u.lessons.filter(id => !q || ZY.lessonTitle(id).toLocaleLowerCase('az').includes(q));
       if (!ls.length) return; any = true;
-      h += `<section class="card unit"><h2><span class="un">${ui + 1}</span>${L(...u.title)}</h2><ol class="les">${ls.map(id => { const st = E.lessonState(id), m = E.mastery(id); return `<li class="st${st.st}"><div><b>${ZY.lessonTitle(id)}</b><small>${st.st === 2 ? `✓ ${t('mark')}: ${st.mark} · ${st.best}%` : st.st === 1 ? t('started') : t('notStarted')}${m !== null ? ` · ${t('accuracy')} ${m}%` : ''}</small></div><div class="row">${btn(st.st === 2 ? t('repeat') : t('startLesson'), `ZY.A.lesson('${id}')`, 'sm')}${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</div></li>`; }).join('')}</ol></section>`;
+      h += `<section class="card unit"><div class="hrow"><h2><span class="un">${ui + 1}</span>${L(...u.title)}</h2>${gr >= 2 ? btn('📝 ' + t('ksqBtn'), `ZY.A.ksq('${s}',${gr},${ui})`, 'g sm') : ''}</div><ol class="les">${ls.map(id => { const st = E.lessonState(id), m = E.mastery(id), cv = own ? E.isCovered(id) : gr < S.gr; return `<li class="st${st.st} ${cv ? '' : 'nc'}"><div><b>${ZY.lessonTitle(id)}</b><small>${weeksText(id)} · ${cv ? '✔ ' + t('covT') : '⏩ ' + t('notCovT')}</small><small>${st.st === 2 ? `✓ ${t('mark')}: ${st.mark} · ${st.best}%` : st.st === 1 ? t('started') : t('notStarted')}${m !== null ? ` · ${t('accuracy')} ${m}%` : ''}</small></div><div class="row">${btn(st.st === 2 ? t('repeat') : t('startLesson'), `ZY.A.lesson('${id}')`, 'sm')}${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</div></li>`; }).join('')}</ol></section>`;
     });
     if (!any) h += `<section class="card"><p class="mut">${t('noRes')}</p></section>`;
     h += `<section class="card"><h2>${t('official')}</h2><p class="mut">${t('officialNote')}</p>${link(PORTAL, t('openPortal'))}</section>`;
@@ -159,18 +168,22 @@
       return `<section class="card hero"><h1>${t('examTitle')}</h1><p>${t('examNote')}</p>${gr === 9 || gr === 11 ? `<p class="sm">${t('examFinal')}</p>` : ''}
         <label>${t('examGrade')}<select class="in" onchange="ZY.A.exG(this.value)">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => `<option value="${n}" ${gr === n ? 'selected' : ''}>${ZY.gradeName(n)}</option>`).join('')}</select></label>
         <div class="row">${[10, 20, 30].map(n => btn(`${n} ${L('sual', 'вопр.')} · ${Math.round(n * 1.5)} ${t('min')}`, `ZY.A.exStart(${n})`, n === 20 ? '' : 'g')).join('')}</div></section>
-        ${(S.ex || []).length ? `<section class="card"><h2>${L('Əvvəlki imtahanlar', 'Прошлые экзамены')}</h2><ul class="plain">${S.ex.slice(-8).reverse().map(x => `<li>${x.d} · ${ZY.gradeName(x.gr)} · <b>${x.p}%</b> · ${t('mark')} ${E.mark(x.p)}</li>`).join('')}</ul></section>` : ''}`;
+        ${(() => { const bs = E.bsqSubjects(S.gr); return `<section class="card"><h2>📝 ${t('bsqT')}</h2><p class="mut sm">${bs.length ? t('bsqRule') : t('bsqNone')}</p>${bs.length ? `<div class="row">${bs.map(s => btn(`${ZY.SUBJ[s].ic} ${ZY.subjName(s)}`, `ZY.A.bsq('${s}')`, 'g sm')).join('')}</div>` : ''}<h2>📗 ${t('ksqT')}</h2><p class="mut sm">${t('ksqNote')}</p>${btn(t('book'), "ZY.A.tab('book')", 'g sm')}</section>`; })()}
+        ${S.gr > 1 ? `<section class="card"><h2>🧭 ${t('diagT')}</h2><p class="mut sm">${t('diagNote')}</p>${btn(t('diagStart'), 'ZY.A.diag()', 'g sm')}${S.diag ? ` <span class="mut sm">${t('lastT')}: ${S.diag}</span>` : ''}</section>` : ''}
+        ${(S.ex || []).length ? `<section class="card"><h2>${L('Əvvəlki imtahanlar', 'Прошлые экзамены')}</h2><ul class="plain">${S.ex.slice(-8).reverse().map(x => `<li>${x.d} · ${esc(x.t || t('exam'))} · ${ZY.gradeName(x.gr)} · <b>${x.p}%</b> · ${t('mark')} ${E.mark(x.p)}</li>`).join('')}</ul></section>` : ''}`;
     }
     if (EX.done) {
       const ok = EX.q.filter(x => x.ok).length, pct = Math.round(ok / EX.q.length * 100), by = {};
       EX.q.forEach(x => { const s = ZY.LESSONS[x.task.id].s; by[s] = by[s] || [0, 0]; by[s][1]++; if (x.ok) by[s][0]++; });
-      return `<section class="card"><h1>${t('examRes')}</h1><div class="result"><div class="mk m${E.mark(pct)}">${E.mark(pct)}</div><div><p class="big">${pct}%</p><p>${ok} / ${EX.q.length}</p></div></div>
+      const gapsFound = EX.kind === 'diag' ? [...new Set(EX.q.filter(x => !x.ok).map(x => x.task.id))] : [];
+      return `<section class="card"><h1>${t('examRes')}: ${esc(EX.title)}</h1><div class="result"><div class="mk m${E.mark(pct)}">${E.mark(pct)}</div><div><p class="big">${pct}%</p><p>${ok} / ${EX.q.length}</p></div></div>
         <h2>${t('bySubj')}</h2>${Object.keys(by).map(s => `<div class="km"><div class="kmh">${subjChip(s)}<span>${by[s][0]} / ${by[s][1]}</span></div>${bar(by[s][0] / by[s][1] * 100)}</div>`).join('')}
+        ${EX.kind === 'diag' ? `<h2>🧩 ${t('gapsT')}</h2>${gapsFound.length ? `<p class="mut sm">${t('diagGaps')}</p><ul class="plain">${gapsFound.map(id => `<li>${subjChip(ZY.LESSONS[id].s)} ${ZY.lessonTitle(id)} · ${ZY.gradeName(ZY.LESSONS[id].gr)} ${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</li>`).join('')}</ul>` : `<p>${t('noGaps')}</p>`}` : ''}
         <div class="row">${btn(t('newExam'), 'ZY.A.exNew()')}</div></section>
         <section class="card"><h2>${t('reviewAns')}</h2><ol class="rev">${EX.q.map(x => `<li class="${x.ok ? 'ok' : 'no'}"><p>${x.task.q}</p><p class="sm">${t('yourAns')}: <b>${esc(x.ans || '—')}</b> · ${t('correctIs')}: <b>${esc(ZY.showAns(x.task.a))}</b></p></li>`).join('')}</ol></section>`;
     }
     const x = EX.q[EX.i], T = x.task;
-    return `<section class="card"><div class="hrow"><h1>${t('exam')} · ${EX.i + 1} / ${EX.q.length}</h1><span class="chip timer" id="timer">${fmtT(EX.end - Date.now())}</span></div>
+    return `<section class="card"><div class="hrow"><h1>${esc(EX.title)} · ${EX.i + 1} / ${EX.q.length}</h1><span class="chip timer" id="timer">${fmtT(EX.end - Date.now())}</span></div>
       <div class="dots">${EX.q.map((y, i) => `<button class="d ${y.ans ? 'a' : ''} ${i === EX.i ? 'on' : ''}" onclick="ZY.A.exGo(${i})" aria-label="${i + 1}">${i + 1}</button>`).join('')}</div>
       <div class="crumb">${subjChip(ZY.LESSONS[T.id].s)}</div><div class="task"><p class="q">${T.q}</p>
       ${T.o ? `<div class="opts">${T.o.map((o, i) => `<button class="opt ${x.ans === o ? 'sel' : ''}" onclick="ZY.A.exPick(${i})">${esc(o)}</button>`).join('')}</div>` : `<div class="ans"><input id="ans" class="in" autocomplete="off" value="${esc(x.ans)}" oninput="ZY.A.exType(this.value)" onkeydown="if(event.key==='Enter')ZY.A.exGo(${EX.i + 1})"></div><div class="keys">${['−', '/', ',', '²', '°'].map(k => `<button class="key" onclick="ZY.A.key('${k}');ZY.A.exType(document.getElementById('ans').value)">${k}</button>`).join('')}</div>`}</div>
@@ -182,7 +195,8 @@
     EX.q.forEach(x => { x.ok = ZY.check(x.ans || '', x.task.a); E.record(x.task.id, x.ok); if (!x.ok) E.nbAdd(x.task.id, x.task.seed, x.ans); });
     EX.done = true; clearInterval(timer);
     const pct = Math.round(EX.q.filter(x => x.ok).length / EX.q.length * 100);
-    (S.ex = S.ex || []).push({ d: ZY.today(), gr: EX.gr, p: pct, n: EX.q.length }); if (S.ex.length > 30) S.ex.shift();
+    (S.ex = S.ex || []).push({ d: ZY.today(), gr: EX.gr, p: pct, n: EX.q.length, t: EX.title }); if (S.ex.length > 30) S.ex.shift();
+    if (EX.kind === 'diag') { S.diag = ZY.today(); EX.q.filter(x => !x.ok).forEach(x => E.addGap(x.task.id)); S.plan = null; }
     E.gain(Math.round(pct / 5)); E.save();
   }
 
@@ -211,13 +225,17 @@
       <div class="stats"><div><b>${S.xp}</b><small>${t('totalXp')}</small></div><div><b>${ld.length}</b><small>${t('lessonsDone')}</small></div><div><b>${avg}</b><small>${t('avgMark')}</small></div><div><b>${acc}</b><small>${t('accuracy')}</small></div><div><b>${S.streak.n}</b><small>${t('streakT')}</small></div><div><b>${Object.keys(S.nb).length}</b><small>${t('mistakes')}</small></div></div></section>
       <section class="card"><h2>${t('week')}</h2><div class="week">${days.map(x => { const n = S.days[x] || 0, wi = (new Date(x + 'T12:00:00Z').getUTCDay() + 6) % 7; return `<div><span class="wv">${n}</span><i style="height:${Math.round(n / mx * 100)}%"></i><small>${wd[wi]}</small></div>`; }).join('')}</div><p class="mut sm">${t('tasksDone')}</p></section>
       <section class="card"><h2>${t('subjects')}</h2>${E.subjects(S.gr).map(s => { const m = E.subjMastery(s, S.gr); return `<div class="km"><div class="kmh">${subjChip(s)}<span>${m === null ? `<i class="mut">${t('assessing')}</i>` : m + '%'}</span></div>${bar(m || 0)}</div>`; }).join('')}
-      <h2>${t('weakList')}</h2>${weak.length ? `<ul class="plain">${weak.slice(0, 12).map(id => `<li>${subjChip(ZY.LESSONS[id].s)} ${ZY.lessonTitle(id)} — ${E.mastery(id)}% ${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</li>`).join('')}</ul>` : `<p class="mut">${t('noWeak')}</p>`}</section>`;
+      <h2>📍 ${t('whereT')}</h2><ul class="plain">${E.subjects(S.gr).map(s => { const i = E.coveredIdx(s, S.gr), ls = ZY.gradeLessons(S.gr, s); return `<li>${subjChip(s)} ${i >= 0 ? `${i + 1}/${ls.length} · ${ZY.lessonTitle(ls[i])}` : t('notYet')} <span class="mut sm">(${E.isManual(s, S.gr) ? t('manualT') : t('whereAuto')})</span></li>`; }).join('')}</ul>
+      ${S.gaps.length ? `<h2>🧩 ${t('gapsT')}</h2><ul class="plain">${S.gaps.slice(0, 8).map(id => `<li>${subjChip(ZY.LESSONS[id].s)} ${ZY.lessonTitle(id)} · ${ZY.gradeName(ZY.LESSONS[id].gr)}</li>`).join('')}</ul>` : ''}
+      <h2>${t('weakList')}</h2>${weak.length ? `<ul class="plain">${weak.slice(0, 12).map(id => `<li>${subjChip(ZY.LESSONS[id].s)} ${ZY.lessonTitle(id)} — ${E.mastery(id)}% ${btn(t('practice'), `ZY.A.prac('${id}')`, 'g sm')}</li>`).join('')}</ul>` : `<p class="mut">${t('noWeak')}</p>`}</section>
+      <section class="card"><h2>📤 ${t('reportT')}</h2><p class="mut sm">${t('reportNote')}</p><textarea id="rp" class="in" rows="9" readonly>${esc(E.report())}</textarea><div class="row">${btn(t('copy'), 'ZY.A.repCopy()', 'g sm')}${btn('WhatsApp', 'ZY.A.repWa()', 'g sm')}</div><p id="rpm" class="mut sm"></p></section>`;
   }
 
   /* ---------- Ayarlar ---------- */
   function settingsV() {
     const native = !!CAP().LocalNotifications, sel = (k, arr, lab) => `<select class="in" onchange="ZY.A.set('${k}',this.value)">${arr.map(x => `<option value="${x[0]}" ${String(S[k]) === String(x[0]) ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>`;
     return `<section class="card"><h1>${t('settings')}</h1>
+      <h2>👥 ${t('profT')}</h2><div class="row">${E.profiles().map(p => p.cur ? chip(`👤 ${esc(p.name)} · ${p.gr ? ZY.gradeName(p.gr) : '—'}`, 'on') : btn(`👤 ${esc(p.name)}`, `ZY.A.profSwitch('${p.id}')`, 'g sm')).join('')}${btn('＋ ' + t('profAdd'), 'ZY.A.profAdd()', 'g sm')}</div><p class="mut sm">${t('profNote')}</p>
       <label>${t('name')}<input class="in" value="${esc(S.name)}" onchange="ZY.A.set('name',this.value)"></label>
       <label>${t('grade')}${sel('gr', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => [n, ZY.gradeName(n)]))}</label>
       <label>${t('language')} / Язык${sel('lang', [['az', 'Azərbaycan'], ['ru', 'Русский']])}</label>
@@ -228,7 +246,8 @@
       <label>${t('remindAt')}<input class="in pin" type="time" value="${S.rm.t}" onchange="ZY.A.rm('t',this.value)"></label>${btn(t('test'), 'ZY.A.rmTest()', 'g sm')}<p class="mut sm">${native ? t('remindNative') : t('remindWeb')}</p></section>
       <section class="card"><h2>${t('backup')}</h2><p class="mut sm">${t('backupNote')}</p><textarea id="bk" class="in" rows="3">${E.exportText()}</textarea><div class="row">${btn(t('copy'), 'ZY.A.copyBk()', 'g sm')}${btn(t('restore'), 'ZY.A.restore()', 'g sm')}</div><p id="bkm" class="mut sm"></p></section>
       <section class="card"><h2>${t('share')}</h2><p class="mut sm">${t('shareNote')}</p><input class="in" readonly value="${ZY.dlink()}" onfocus="this.select()"><div class="row">${btn(t('copy'), 'ZY.A.copyLink()', 'g sm')}</div><p id="shm" class="mut sm"></p></section>
-      <section class="card"><h2>${t('about')}</h2><p class="mut">${t('aboutText')}</p><p class="mut sm">${t('version')}: ${ZY.ver()}</p>${btn(V.rs ? t('sure') : t('reset'), 'ZY.A.reset()', 'g sm danger')}</section>`;
+      <section class="card"><h2>${t('about')}</h2><p class="mut">${t('aboutText')}</p><p class="mut sm">${t('version')}: ${ZY.ver()}</p>${btn(V.rs ? t('sure') : t('reset'), 'ZY.A.reset()', 'g sm danger')}</section>
+      <section class="card"><h2>📅 ${t('calT')}</h2><p class="mut sm">${t('calNote')}</p><p>${calText()}</p></section>`;
   }
 
   /* ---------- Lövhə ---------- */
@@ -327,7 +346,16 @@
     rnext() { if (RS.kind !== 'prac') { const it = RS.q[RS.i]; if (it) it.done = 1; RS.i++; } runPick(); E.save(); render(); focusAns(); },
     rskip() { if (RS.kind === 'prac') { runPick(); return render(); } const it = RS.q.splice(RS.i, 1)[0]; RS.q.push(it); runPick(); E.save(); render(); },
     exG(v) { V.exG = +v; render(); },
-    exStart(n) { const gr = V.exG || S.gr; EX = { gr, q: E.examSet(gr, n).map(task => ({ task, ans: '', ok: null })), i: 0, end: Date.now() + n * 90000, done: false }; clearInterval(timer); timer = setInterval(() => { if (!EX || EX.done) return clearInterval(timer); const el = $('timer'); if (el) el.textContent = fmtT(EX.end - Date.now()); if (Date.now() >= EX.end) { exFinish(); render(); } }, 1000); render(); },
+    exStart(n) { const gr = V.exG || S.gr; A.exRun('exam', t('exam'), gr, E.examSet(gr, n)); },
+    exRun(kind, title, gr, tasks) { if (!tasks.length) return; EX = { kind, title, gr, q: tasks.map(task => ({ task, ans: '', ok: null })), i: 0, end: Date.now() + tasks.length * 90000, done: false }; clearInterval(timer); timer = setInterval(() => { if (!EX || EX.done) return clearInterval(timer); const el = $('timer'); if (el) el.textContent = fmtT(EX.end - Date.now()); if (Date.now() >= EX.end) { exFinish(); render(); } }, 1000); V.tab = 'exam'; lastTab = ''; render(); focusAns(); },
+    ksq(s, gr, u) { A.exRun('ksq', `${t('ksqT')}: ${L(...ZY.BOOK[s][gr][u].title)}`, gr, E.ksqSet(s, gr, u)); },
+    bsq(s) { A.exRun('bsq', `${t('bsqT')}: ${ZY.subjName(s)}`, S.gr, E.bsqSet(s, S.gr)); },
+    diag() { A.exRun('diag', t('diagT'), S.gr, E.diagSet(S.gr)); },
+    setCov(s, v) { E.setCovered(s, S.gr, v || null); E.save(); render(); },
+    profSwitch(id) { E.switchProfile(id); S = ZY.S; V.unl = !S.pin; V.tab = 'home'; LS = RS = EX = null; W.list = null; render(); },
+    profAdd() { E.addProfile(); S = ZY.S; V.unl = true; V.tab = 'home'; LS = RS = EX = null; W.list = null; render(); },
+    repCopy() { copy(E.report(), 'rpm'); },
+    repWa() { openUrl('https://wa.me/?text=' + encodeURIComponent(E.report())); },
     exGo(i) { if (i >= 0 && i < EX.q.length) { EX.i = i; render(); focusAns(); } },
     exPick(i) { EX.q[EX.i].ans = EX.q[EX.i].task.o[i]; if (EX.i < EX.q.length - 1) EX.i++; render(); },
     exType(v) { EX.q[EX.i].ans = v; },
