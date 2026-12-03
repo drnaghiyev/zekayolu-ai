@@ -317,6 +317,8 @@
   const A = ZY.A = {
     tab(x) { if (V.tab === 'exam' && EX && !EX.done && x !== 'exam') { /* imtahan davam edir, saxla */ } V.tab = x; V.msg = ''; render(); },
     url: u => openUrl(u),
+    /* APK-nı tətbiqdaxili pəncərədə yox, telefonun öz brauzerində aç: yükləmə orada etibarlı işləyir */
+    apk(u) { if (g.Capacitor) { g.location.href = u; } else openUrl(u); },
     say: w => speak(w),
     lang(v) { S.lang = v; ZY.lang = v; E.save(); render(); },
     reg() { const n = ($('rn').value || '').trim(), gr = +$('rg').value, p = ($('rp').value || '').trim(); if (!n || !gr || (p && !/^\d{4}$/.test(p))) { V.er = t('regErr'); S.name = n; return render(); } S.name = n; S.gr = gr; S.pin = p ? E.hashPin(p) : ''; V.unl = true; V.er = ''; S.plan = null; E.save(); ZY.N.sync(); render(); },
@@ -439,7 +441,7 @@
         return;
       }
       ZY.updUrl = apk ? apk.browser_download_url : j.html_url;
-      banner(`<b>${t('newVer')}: ${esc(j.tag_name)}</b><span>${esc(note)}</span><span class="sm">${t('apkHow')}</span>${btn(t('update'), 'ZY.A.url(ZY.updUrl)')}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
+      banner(`<b>${t('newVer')}: ${esc(j.tag_name)}</b><span>${esc(note)}</span><span class="sm">${t('apkHow')}</span>${btn(t('update'), 'ZY.A.apk(ZY.updUrl)')}${btn(t('later'), 'ZY.hideBanner()', 'g')}`);
     } catch (e) { otaBusy = false; }
   }
   /* Endirilmiş yeniləməni tətbiq arxa plana keçəndə səssizcə tətbiq et */
