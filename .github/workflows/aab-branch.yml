@@ -1,0 +1,22 @@
+# Play Console-a brauzerdən yükləmək üçün AAB faylını müvəqqəti "play-upload" budağına qoyur
+name: AAB budağı
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+permissions:
+  contents: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir w && cd w && git init -q -b play-upload
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p zekayolu-ai.aab
+          git add zekayolu-ai.aab
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "AAB $TAG"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" play-upload
