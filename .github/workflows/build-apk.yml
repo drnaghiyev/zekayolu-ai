@@ -161,8 +161,8 @@ jobs:
         run: |
           NOTES="$(git log -1 --pretty=%B | grep -v -i '^co-authored-by\|^claude-session')"
           NOTES="$(printf '%s\n\nnative: %s' "$NOTES" "$(tr -d '[:space:]' < NATIVE_VERSION)")"
-          gh release create "$TAG" zekayolu-ai.apk www.zip --target "$GITHUB_SHA" --title "Məktəbim AI $TAG" --notes "$NOTES" \
-            || gh release upload "$TAG" zekayolu-ai.apk www.zip --clobber
+          gh release create "$TAG" zekayolu-ai.apk www.zip zekayolu-ai.aab --target "$GITHUB_SHA" --title "Məktəbim AI $TAG" --notes "$NOTES" \
+            || gh release upload "$TAG" zekayolu-ai.apk www.zip zekayolu-ai.aab --clobber
 
       - name: Test APK (versiyasız yığım)
         if: env.REL != '1'
